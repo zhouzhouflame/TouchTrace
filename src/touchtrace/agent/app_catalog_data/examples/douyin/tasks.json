@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "app_id": "douyin",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "recommend-three-switches",
+      "title": "推荐流连续切换三条内容",
+      "scenario_id": "video_feed",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：初始推荐内容。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第一次切换到不同作者和画面。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第二次切换到海边视频。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第三次切换到舞台视频，仍在推荐页。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认抖音推荐页，先记录当前公开视频的作者或标题。上滑切换三次，每次切换后确认当前作者、标题或主体画面变化，分别记录第1、2、3次结果；最终停在推荐页，不点赞、关注、收藏、评论或分享。只读热搜占位词不算热搜任务。",
+        "success_criteria": [
+          "初始内容与三次上滑后的内容均有作者、标题或主体画面记录。",
+          "三个切换检查点确认内容变化，当前仍为抖音推荐页。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "app_id": "weibo",
+  "version": "0.1.6",
+  "tasks": [
+    {
+      "id": "hot-topic-one-post",
+      "title": "热搜话题进入一篇公开正文",
+      "scenario_id": "hot_topic_read",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：热搜榜→热词→话题→一篇微博正文，独立视觉验收通过；未验证返回。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认微博，从可见热搜榜点选一个当前热词，记录热搜来源与话题；进入相关结果，点开一篇公开微博正文，记录作者和可辨认正文，最终停在正文页。不要把搜索框提示词当已选择热词；不输入文字，不点赞、评论、转发或关注。\n操作检查点：点选热搜前保存榜单名称和所选话题的画面引用；每篇正文记录作者、正文、滚动后及返回同话题列表的检查点，用 update_progress 保留引用。图文任务优先选择文字或图片正文。若遇到自动播放视频，先显示播放器控制条，再点当前可见暂停控件并观察播放状态。",
+        "success_criteria": [
+          "热搜榜及所选话题已保存。",
+          "当前显示与所选话题相关的公开微博正文，作者和正文可辨认。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    },
+    {
+      "id": "hot-topic-read-return",
+      "title": "热搜正文滚动并返回话题列表",
+      "scenario_id": "hot_topic_read",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：微博发现热搜入口。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：#第五人格赛事#话题。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：实时结果列表。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：公开微博正文。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：正文滚动。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：返回实时结果列表，由主代理核对。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认微博，从可见热搜进入一个公开话题，记录热词与来源。进入相关结果（当前有实时标签时可使用实时列表），打开一篇图文微博正文，记录作者和主要文字，正文上滑一次后返回该话题结果列表并确认。不输入文字，不点赞、评论、转发或关注。\n操作检查点：点选热搜前保存榜单名称和所选话题的画面引用；每篇正文记录作者、正文、滚动后及返回同话题列表的检查点，用 update_progress 保留引用。图文任务优先选择文字或图片正文。若遇到自动播放视频，先显示播放器控制条，再点当前可见暂停控件并观察播放状态。",
+        "success_criteria": [
+          "实际热搜词、话题来源和进入的正文作者已记录。",
+          "正文滚动后的内容画面已保存。",
+          "当前已回到同一话题结果列表。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    },
+    {
+      "id": "hot-topic-two-posts-return",
+      "title": "热搜话题两篇正文阅读并返回",
+      "scenario_id": "hot_topic_read",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：微博发现热搜入口。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：#第五人格赛事#话题。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：实时结果列表。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：公开微博正文。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：正文滚动。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：返回实时结果列表，由主代理核对。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第二篇作者不同的公开正文。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第二篇正文滚动。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：返回同一话题实时结果列表，由主代理目视核对。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认微博，从可见热搜进入一个公开话题，记录当时热词与来源。进入相关结果，当前有实时标签时可使用实时列表。选择两篇不同作者或不同内容的公开图文微博，逐篇打开正文、记录作者及主要文字、正文上滑一次，再返回同一话题结果列表。每篇分别保存进入、滚动和返回证据，不把同一篇重复计数。最终停在话题结果列表。不输入文字、不点赞、评论、转发或关注。\n操作检查点：点选热搜前保存榜单名称和所选话题的画面引用；每篇正文记录作者、正文、滚动后及返回同话题列表的检查点，用 update_progress 保留引用。图文任务优先选择文字或图片正文。若遇到自动播放视频，先显示播放器控制条，再点当前可见暂停控件并观察播放状态。",
+        "success_criteria": [
+          "实际热搜来源和选定话题已记录。",
+          "两篇不同公开微博分别保存了作者/正文及滚动后的画面。",
+          "每篇阅读后均返回同一话题结果列表，最终仍在该列表。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

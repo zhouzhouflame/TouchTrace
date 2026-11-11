@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "app_id": "pinduoduo",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "recommend-list-two-scrolls",
+      "title": "推荐商品列表浏览两次",
+      "scenario_id": "guest_feed",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical",
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：整条详情任务blocked；其中首页推荐两次上滑与列表状态有证据，仅用于列表子任务。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：关闭推广弹窗后两次列表上滑，商品列表可见。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认拼多多首页推荐，关闭明确可关闭的推广或登录邀请。在普通商品列表上滑两次，记录操作次数及两次后可见商品的标题或图片内容，最后停在商品列表。本项只浏览列表，不进入详情，不领券、授权权益、拼单或下单。",
+        "success_criteria": [
+          "当前已确认拼多多首页普通商品列表。",
+          "列表上滑两次有执行记录，并保存变化后的商品卡片。",
+          "结束仍在商品列表，未进入购买或授权流程。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    },
+    {
+      "id": "detail-return-pending",
+      "title": "商品详情并返回（待补验证）",
+      "scenario_id": "browse_products",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "candidate",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：商品详情可读。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：关闭小视频后仍停详情，返回未通过。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "确认拼多多商品列表，进入一件商品详情，记录标题和价格，返回来源商品列表。返回无变化时记录实际页面，不以已发出点击代替返回成功。",
+        "success_criteria": [
+          "商品详情的标题和价格可见。",
+          "当前已回到商品列表。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

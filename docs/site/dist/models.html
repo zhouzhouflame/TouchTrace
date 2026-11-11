@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TouchTrace 使用支持图像理解和工具调用的模型。模型读取摄像头画面和任务文本，通过工具选择下一步操作。">
+<title>配置大模型 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html" aria-current="page">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>配置</div>
+<div class="page-title"><p class="eyebrow">配置</p><h1>配置大模型</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">添加 API Key</a><a href="#section-2" class="h2">选择模型</a><a href="#section-3" class="h2">配置接口地址</a><a href="#section-4" class="h2">开始使用</a></nav></details>
+<article class="prose"><p>TouchTrace 使用支持图像理解和工具调用的模型。模型读取摄像头画面和任务文本，通过工具选择下一步操作。</p>
+<h2 id="section-1">添加 API Key</h2>
+<p>以 OpenAI 为例：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace models key openai
+</code></pre></div><p>按照提示输入 API Key。使用 Qwen 时，将提供商名称换成 <code>qwen</code>：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace models key qwen
+</code></pre></div><h2 id="section-2">选择模型</h2>
+<p>查看模型列表：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace models
+</code></pre></div><p>模型引用采用 <code>提供商/模型ID</code> 的格式。将下面的 <code>YOUR_MODEL_ID</code> 替换为账号可调用的模型 ID：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace models use &quot;openai/YOUR_MODEL_ID&quot;
+</code></pre></div><h2 id="section-3">配置接口地址</h2>
+<p>用户配置文件位于 <code>~/.touchtrace/config.toml</code>。指定服务地址时，使用对应提供商的 <code>base_url</code> 配置，例如：</p>
+<div class="code-block"><div class="code-top"><span>toml</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>[providers.openai]
+base_url = &quot;https://api.openai.com/v1&quot;
+</code></pre></div><h2 id="section-4">开始使用</h2>
+<p>完成 <a href="calibration.html">硬件校准</a> 后，运行 <a href="first-task.html">第一个任务</a>。命令行会显示所选模型，以及模型请求的工具、参数和执行结果。</p>
+</article>
+<div class="article-meta"><a href="sources/models.md" download="models.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="phone.html"><span>上一页 ←</span><strong>准备手机</strong></a><a class="next" href="calibration.html"><span>下一页 →</span><strong>硬件校准</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">添加 API Key</a><a href="#section-2" class="h2">选择模型</a><a href="#section-3" class="h2">配置接口地址</a><a href="#section-4" class="h2">开始使用</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 配置大模型\n\nTouchTrace 使用支持图像理解和工具调用的模型。模型读取摄像头画面和任务文本，通过工具选择下一步操作。\n\n## 添加 API Key\n\n以 OpenAI 为例：\n\n```powershell\nuv run --no-dev touchtrace models key openai\n```\n\n按照提示输入 API Key。使用 Qwen 时，将提供商名称换成 `qwen`：\n\n```powershell\nuv run --no-dev touchtrace models key qwen\n```\n\n## 选择模型\n\n查看模型列表：\n\n```powershell\nuv run --no-dev touchtrace models\n```\n\n模型引用采用 `提供商/模型ID` 的格式。将下面的 `YOUR_MODEL_ID` 替换为账号可调用的模型 ID：\n\n```powershell\nuv run --no-dev touchtrace models use \"openai/YOUR_MODEL_ID\"\n```\n\n## 配置接口地址\n\n用户配置文件位于 `~/.touchtrace/config.toml`。指定服务地址时，使用对应提供商的 `base_url` 配置，例如：\n\n```toml\n[providers.openai]\nbase_url = \"https://api.openai.com/v1\"\n```\n\n## 开始使用\n\n完成 [硬件校准](calibration.md) 后，运行 [第一个任务](first-task.md)。命令行会显示所选模型，以及模型请求的工具、参数和执行结果。\n"</script>
+</body></html>

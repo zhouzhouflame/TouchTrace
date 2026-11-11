@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="下面以 B站为例，把应用操作知识整理为适用任务、页面识别、常见操作、关键分支、结果判断和本项状态。清单负责给出本次任务的具体内容和次数。">
+<title>App Skill 示例 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html" aria-current="page">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>定制与工具</div>
+<div class="page-title"><p class="eyebrow">定制与工具</p><h1>App Skill 示例</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">文件与元数据</a><a href="#section-2" class="h2">正文示例</a><a href="#section-3" class="h2">与清单配合</a></nav></details>
+<article class="prose"><p>下面以 B站为例，把应用操作知识整理为适用任务、页面识别、常见操作、关键分支、结果判断和本项状态。清单负责给出本次任务的具体内容和次数。</p>
+<h2 id="section-1">文件与元数据</h2>
+<p>当前 B站 Skill 位于：</p>
+<div class="code-block"><div class="code-top"><span>text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>src/touchtrace/agent/app_catalog_data/skills/bilibili/SKILL.md
+</code></pre></div><p>文件顶部使用 YAML 元数据：</p>
+<div class="code-block"><div class="code-top"><span>yaml</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>---
+name: bilibili
+description: 浏览推荐和热搜视频，播放、暂停、点赞、收藏及查看收藏视频。
+status: ready
+version: 0.2.1
+verification_status: provisional
+---
+</code></pre></div><p><code>status: ready</code> 使正文参与加载；<code>version</code> 标识内容版本；<code>verification_status</code> 记录验证状态。</p>
+<h2 id="section-2">正文示例</h2>
+<div class="code-block"><div class="code-top"><span>markdown</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code># B站操作指南
+
+## 适用任务
+
+浏览推荐、热门与热搜结果；播放和暂停视频；点赞；收藏到默认收藏夹；从“我的”查看收藏视频。
+
+## 页面识别
+
+- 推荐或热门列表：栏目名称、视频封面、标题和作者。
+- 搜索页：搜索框、热搜词条或话题入口。
+- 视频页：视频区域、标题、作者、播放控制与互动区。
+- 收藏页：收藏夹名称、夹内视频列表和视频标题。
+
+## 常见操作
+
+- 浏览推荐：进入推荐栏目，按任务要求滑动列表，选择视频并核对标题。
+- 根据热搜选片：打开搜索页，点选可见热搜词，再从结果中选择视频。
+- 播放与暂停：观察当前播放状态；需要操作时显示控制条，点击播放或暂停控件。
+- 点赞视频：在视频详情中找到点赞入口，点击后查看选中状态。
+- 收藏视频：点击收藏，出现选夹面板时选择默认收藏夹并提交，确认收藏状态。
+- 查看收藏：进入“我的”，打开收藏入口，再进入目标收藏夹。
+- 播放收藏视频：在夹内选择视频，核对标题并开始播放。
+
+## 关键分支
+
+- 已在目标视频页时，从当前播放状态继续。
+- 已点赞或已收藏到默认收藏夹时，保留该状态。
+- 从全屏返回后，先识别当前页面，再继续前往任务指定的位置。
+- 收藏入口直接显示视频列表时，从当前列表选择内容。
+
+## 结果判断
+
+- 打开视频：视频页标题与所选内容一致。
+- 播放：播放控制或进度变化对应当前视频。
+- 暂停：显示播放控件或进度停止。
+- 点赞：点赞控件呈选中状态或出现成功提示。
+- 收藏：默认收藏夹中可以找到目标视频，或提交后显示收藏成功。
+
+## 易错点与恢复方法
+
+## 本项状态
+
+来源栏目、热搜词、当前视频标题、已浏览数量、播放状态、点赞状态、收藏夹与收藏状态、当前阶段。
+</code></pre></div><h2 id="section-3">与清单配合</h2>
+<p>同一份 Skill 可以服务于不同清单项：</p>
+<div class="code-block"><div class="code-top"><span>text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>打开B站，从推荐列表选一个视频，播放60秒后暂停并返回。
+打开B站，选择一个热搜词，浏览相关结果，打开两个视频查看后返回。
+打开B站，选择一个视频点赞并收藏到默认收藏夹，再从“我的”进入默认收藏夹找到它。
+</code></pre></div><p>将重复出现的页面特征与操作方法写进 Skill；将本轮目标、次数、等待时长和结束位置写进清单。恢复方法保留章节，后续根据实际操作补充。</p>
+</article>
+<div class="article-meta"><a href="sources/skill-example.md" download="skill-example.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="skills.html"><span>上一页 ←</span><strong>编写 App Skill</strong></a><a class="next" href="memory.html"><span>下一页 →</span><strong>任务记忆</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">文件与元数据</a><a href="#section-2" class="h2">正文示例</a><a href="#section-3" class="h2">与清单配合</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# App Skill 示例\n\n下面以 B站为例，把应用操作知识整理为适用任务、页面识别、常见操作、关键分支、结果判断和本项状态。清单负责给出本次任务的具体内容和次数。\n\n## 文件与元数据\n\n当前 B站 Skill 位于：\n\n```text\nsrc/touchtrace/agent/app_catalog_data/skills/bilibili/SKILL.md\n```\n\n文件顶部使用 YAML 元数据：\n\n```yaml\n---\nname: bilibili\ndescription: 浏览推荐和热搜视频，播放、暂停、点赞、收藏及查看收藏视频。\nstatus: ready\nversion: 0.2.1\nverification_status: provisional\n---\n```\n\n`status: ready` 使正文参与加载；`version` 标识内容版本；`verification_status` 记录验证状态。\n\n## 正文示例\n\n```markdown\n# B站操作指南\n\n## 适用任务\n\n浏览推荐、热门与热搜结果；播放和暂停视频；点赞；收藏到默认收藏夹；从“我的”查看收藏视频。\n\n## 页面识别\n\n- 推荐或热门列表：栏目名称、视频封面、标题和作者。\n- 搜索页：搜索框、热搜词条或话题入口。\n- 视频页：视频区域、标题、作者、播放控制与互动区。\n- 收藏页：收藏夹名称、夹内视频列表和视频标题。\n\n## 常见操作\n\n- 浏览推荐：进入推荐栏目，按任务要求滑动列表，选择视频并核对标题。\n- 根据热搜选片：打开搜索页，点选可见热搜词，再从结果中选择视频。\n- 播放与暂停：观察当前播放状态；需要操作时显示控制条，点击播放或暂停控件。\n- 点赞视频：在视频详情中找到点赞入口，点击后查看选中状态。\n- 收藏视频：点击收藏，出现选夹面板时选择默认收藏夹并提交，确认收藏状态。\n- 查看收藏：进入“我的”，打开收藏入口，再进入目标收藏夹。\n- 播放收藏视频：在夹内选择视频，核对标题并开始播放。\n\n## 关键分支\n\n- 已在目标视频页时，从当前播放状态继续。\n- 已点赞或已收藏到默认收藏夹时，保留该状态。\n- 从全屏返回后，先识别当前页面，再继续前往任务指定的位置。\n- 收藏入口直接显示视频列表时，从当前列表选择内容。\n\n## 结果判断\n\n- 打开视频：视频页标题与所选内容一致。\n- 播放：播放控制或进度变化对应当前视频。\n- 暂停：显示播放控件或进度停止。\n- 点赞：点赞控件呈选中状态或出现成功提示。\n- 收藏：默认收藏夹中可以找到目标视频，或提交后显示收藏成功。\n\n## 易错点与恢复方法\n\n## 本项状态\n\n来源栏目、热搜词、当前视频标题、已浏览数量、播放状态、点赞状态、收藏夹与收藏状态、当前阶段。\n```\n\n## 与清单配合\n\n同一份 Skill 可以服务于不同清单项：\n\n```text\n打开B站，从推荐列表选一个视频，播放60秒后暂停并返回。\n打开B站，选择一个热搜词，浏览相关结果，打开两个视频查看后返回。\n打开B站，选择一个视频点赞并收藏到默认收藏夹，再从“我的”进入默认收藏夹找到它。\n```\n\n将重复出现的页面特征与操作方法写进 Skill；将本轮目标、次数、等待时长和结束位置写进清单。恢复方法保留章节，后续根据实际操作补充。\n"</script>
+</body></html>

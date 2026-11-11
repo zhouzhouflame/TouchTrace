@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="模型通过工具把任务拆成实际动作。触控坐标以整块手机屏幕为基准，左上角为 `(0,0)`，右下角为 `(1,1)`。">
+<title>触控工具 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html" aria-current="page">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>定制与工具</div>
+<div class="page-title"><p class="eyebrow">定制与工具</p><h1>触控工具</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">观察与触控</a><a href="#section-2" class="h2">坐标格式</a><a href="#section-3" class="h2">连续动作</a><a href="#section-4" class="h2">导航与任务控制</a></nav></details>
+<article class="prose"><p>模型通过工具把任务拆成实际动作。触控坐标以整块手机屏幕为基准，左上角为 <code>(0,0)</code>，右下角为 <code>(1,1)</code>。</p>
+<h2 id="section-1">观察与触控</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>peek</code></td>
+<td>读取摄像头中的当前手机画面</td>
+</tr>
+<tr>
+<td><code>tap</code></td>
+<td>点击目标区域中心</td>
+</tr>
+<tr>
+<td><code>double_tap</code></td>
+<td>连续双击目标区域</td>
+</tr>
+<tr>
+<td><code>long_press</code></td>
+<td>长按目标区域</td>
+</tr>
+<tr>
+<td><code>swipe</code></td>
+<td>按方向和长度执行普通滑动</td>
+</tr>
+<tr>
+<td><code>inertial_swipe</code></td>
+<td>使用已配置的向上惯性滑动</td>
+</tr>
+<tr>
+<td><code>sequence</code></td>
+<td>连续执行多个基础触控动作</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-2">坐标格式</h2>
+<p><code>bbox</code> 是四个数：<code>[left, top, right, bottom]</code>。例如，点击屏幕中间附近：</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{&quot;bbox&quot;: [0.45, 0.45, 0.55, 0.55]}
+</code></pre></div><p>普通滑动同时包含起点区域、方向和长度：</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{&quot;bbox&quot;: [0.45, 0.65, 0.55, 0.75], &quot;direction&quot;: &quot;up&quot;, &quot;size&quot;: &quot;l&quot;, &quot;speed&quot;: &quot;medium&quot;}
+</code></pre></div><p>方向表示触控笔移动方向。向上滑动通常用于浏览页面下方内容。长度有 <code>s</code>、<code>m</code>、<code>l</code>、<code>xl</code>、<code>xxl</code>，速度有 <code>slow</code>、<code>medium</code>、<code>fast</code>。</p>
+<h2 id="section-3">连续动作</h2>
+<p>模型可以按任务选择批量动作数量，整批结束后观察一次。原生 MCP 中，点击动作的 <code>arg</code> 使用四数数组：</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{
+  &quot;actions&quot;: [
+    {&quot;tool_name&quot;: &quot;tap&quot;, &quot;arg&quot;: [0.2, 0.3, 0.3, 0.4]},
+    {&quot;tool_name&quot;: &quot;inertial_swipe&quot;, &quot;arg&quot;: {}}
+  ]
+}
+</code></pre></div><p>任务运行器也接受模型使用 <code>{&quot;bbox&quot;:[...]}</code> 包装点击参数，并转换成原生工具格式。</p>
+<h2 id="section-4">导航与任务控制</h2>
+<p><code>home_screen</code>、<code>go_back</code> 和 <code>recent_apps</code> 使用校准向导中配置并确认的导航动作。<code>phone_capabilities</code> 读取这些配置。</p>
+<p>任务运行器还提供 <code>wake_screen</code>、<code>wait</code>、进度更新和任务结束工具。一次 <code>wait</code> 最长 60 秒，模型可按任务继续等待。</p>
+</article>
+<div class="article-meta"><a href="sources/tools.md" download="tools.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="scenarios.html"><span>上一页 ←</span><strong>组织使用场景</strong></a><a class="next" href="inertial-swipe.html"><span>下一页 →</span><strong>惯性滑动</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">观察与触控</a><a href="#section-2" class="h2">坐标格式</a><a href="#section-3" class="h2">连续动作</a><a href="#section-4" class="h2">导航与任务控制</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 触控工具\n\n模型通过工具把任务拆成实际动作。触控坐标以整块手机屏幕为基准，左上角为 `(0,0)`，右下角为 `(1,1)`。\n\n## 观察与触控\n\n| 工具 | 用途 |\n| --- | --- |\n| `peek` | 读取摄像头中的当前手机画面 |\n| `tap` | 点击目标区域中心 |\n| `double_tap` | 连续双击目标区域 |\n| `long_press` | 长按目标区域 |\n| `swipe` | 按方向和长度执行普通滑动 |\n| `inertial_swipe` | 使用已配置的向上惯性滑动 |\n| `sequence` | 连续执行多个基础触控动作 |\n\n## 坐标格式\n\n`bbox` 是四个数：`[left, top, right, bottom]`。例如，点击屏幕中间附近：\n\n```json\n{\"bbox\": [0.45, 0.45, 0.55, 0.55]}\n```\n\n普通滑动同时包含起点区域、方向和长度：\n\n```json\n{\"bbox\": [0.45, 0.65, 0.55, 0.75], \"direction\": \"up\", \"size\": \"l\", \"speed\": \"medium\"}\n```\n\n方向表示触控笔移动方向。向上滑动通常用于浏览页面下方内容。长度有 `s`、`m`、`l`、`xl`、`xxl`，速度有 `slow`、`medium`、`fast`。\n\n## 连续动作\n\n模型可以按任务选择批量动作数量，整批结束后观察一次。原生 MCP 中，点击动作的 `arg` 使用四数数组：\n\n```json\n{\n  \"actions\": [\n    {\"tool_name\": \"tap\", \"arg\": [0.2, 0.3, 0.3, 0.4]},\n    {\"tool_name\": \"inertial_swipe\", \"arg\": {}}\n  ]\n}\n```\n\n任务运行器也接受模型使用 `{\"bbox\":[...]}` 包装点击参数，并转换成原生工具格式。\n\n## 导航与任务控制\n\n`home_screen`、`go_back` 和 `recent_apps` 使用校准向导中配置并确认的导航动作。`phone_capabilities` 读取这些配置。\n\n任务运行器还提供 `wake_screen`、`wait`、进度更新和任务结束工具。一次 `wait` 最长 60 秒，模型可按任务继续等待。\n"</script>
+</body></html>

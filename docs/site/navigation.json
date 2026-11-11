@@ -1,0 +1,55 @@
+[
+  {
+    "label": "从这里开始",
+    "pages": [
+      "index",
+      "physical",
+      "workflow"
+    ]
+  },
+  {
+    "label": "搭建硬件",
+    "pages": [
+      "hardware"
+    ]
+  },
+  {
+    "label": "配置",
+    "pages": [
+      "install",
+      "firmware",
+      "phone",
+      "models",
+      "calibration",
+      "camera"
+    ]
+  },
+  {
+    "label": "运行",
+    "pages": [
+      "first-task",
+      "daily-use",
+      "checklists",
+      "checklist-format",
+      "scenarios"
+    ]
+  },
+  {
+    "label": "定制与工具",
+    "pages": [
+      "tools",
+      "inertial-swipe",
+      "skills",
+      "skill-example",
+      "memory",
+      "mcp"
+    ]
+  },
+  {
+    "label": "工作原理",
+    "pages": [
+      "architecture",
+      "commands"
+    ]
+  }
+]

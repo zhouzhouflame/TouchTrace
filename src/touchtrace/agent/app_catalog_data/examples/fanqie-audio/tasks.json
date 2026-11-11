@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "app_id": "fanqie-audio",
+  "version": "0.1.6",
+  "tasks": [
+    {
+      "id": "chapter-listen-60-pause-return",
+      "title": "听书章节60秒、暂停并返回",
+      "scenario_id": "listen",
+      "visual_dependence": "low",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：番茄畅听首页推荐榜。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：《穿越的乾坤袋》简介与目录。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第2章00:03/07:42开始播放。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：同一章00:49，期间未输入。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：同一章01:22，开始至此超过60秒，主代理目视核对。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：01:32与播放三角确认暂停。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：返回简介目录，底部续播三角。"
+          }
+        ]
+      },
+      "requirements": [
+        "番茄畅听当前可访问免费或已授权章节，剩余时长覆盖60秒及检查余量。",
+        "先确认番茄畅听身份；喜马拉雅播放器不可代替本App。"
+      ],
+      "item": {
+        "task": "打开并确认番茄畅听，从当前可见推荐、最近或书目列表进入一部免费或已授权书的简介/目录。记录书名，点一个可播放章节后确认章节名、总时长和开始进度。剩余时间足够覆盖60秒及检查余量时，确认进度推进后调用 finish_task，交由调度器保持。保持阶段主要听口述内容，不主动阅读文稿或翻正文；不购买、开会员、打字或领取权益。\n操作检查点：进入播放器时用 update_progress 保存书名、章节、总时长、起始进度及对应观察引用。每次保持检查先读取本项进入记录，再保存当前章节与进度；退出时依次确认暂停控件、停止进度和目录中的续播状态。",
+        "success_criteria": [
+          "已确认番茄畅听，书名与所选章节清楚。",
+          "当前同一章节已播放，进度推进和足够剩余时长有证据。"
+        ],
+        "hold_seconds": 60,
+        "check_interval_seconds": 30,
+        "hold_criteria": [
+          "仍为进入时的书及章节；较早与当前观察进度推进，未自动换章、试听结束或出现阻挡。"
+        ],
+        "exit_task": "重新确认当前章节，点暂停并保存播放三角和停止进度证据，再用可见返回入口回到本书简介/目录，确认底部为可续播的暂停状态。已自然结束则直接记录，不重播补时。",
+        "exit_criteria": [
+          "章节已暂停或自然结束有证据。",
+          "当前回到本书简介/目录，底部播放器没有继续播放。"
+        ],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    },
+    {
+      "id": "choose-chapter-pause-return",
+      "title": "书目简介、目录选章与暂停返回",
+      "scenario_id": "choose_chapter",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：番茄畅听首页推荐榜。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：《穿越的乾坤袋》简介与目录。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：第2章00:03/07:42开始播放。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：01:32与播放三角确认暂停。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：返回简介目录，底部续播三角。"
+          }
+        ]
+      },
+      "requirements": [
+        "番茄畅听有可见免费或已授权书目、简介与目录。",
+        "点章节会开始播放，本任务结束时必须暂停。"
+      ],
+      "item": {
+        "task": "打开并确认番茄畅听，从当前推荐选择一部可访问的书，查看简介和目录，记录书名及可见章节。点选一个可播放章节，确认当前章节与目录所选一致；此动作会开播，检查章节后立即暂停并保存播放三角证据，再返回本书简介/目录并确认。此项是选书选章的视觉任务，不执行持续收听。不要购买、加入书架、打字或领取权益。\n操作检查点：进入播放器时用 update_progress 保存书名、章节、总时长、起始进度及对应观察引用。每次保持检查先读取本项进入记录，再保存当前章节与进度；退出时依次确认暂停控件、停止进度和目录中的续播状态。",
+        "success_criteria": [
+          "书名、简介或目录及所选章节已记录。",
+          "已进入所选章节播放器且记录暂停证据。",
+          "当前回到同一本书简介/目录，底部可续播但未持续播放。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

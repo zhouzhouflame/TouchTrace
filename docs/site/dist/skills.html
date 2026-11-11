@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="App Skill 是应用操作知识的 Markdown 文件。它让模型理解页面特征、常见入口、操作分支和完成条件。">
+<title>编写 App Skill | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html" aria-current="page">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>定制与工具</div>
+<div class="page-title"><p class="eyebrow">定制与工具</p><h1>编写 App Skill</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">Skill 的位置</a><a href="#section-2" class="h2">具体操作与实验任务</a><a href="#section-3" class="h2">推荐结构</a><a href="#section-4" class="h2">一个播放操作的写法</a><a href="#section-5" class="h2">让 Skill 支持多种任务</a><a href="#section-6" class="h2">更新方式</a></nav></details>
+<article class="prose"><p>App Skill 是应用操作知识的 Markdown 文件。它让模型理解页面特征、常见入口、操作分支和完成条件。</p>
+<h2 id="section-1">Skill 的位置</h2>
+<p>华为任务运行器使用的 App Skill 放在：</p>
+<div class="code-block"><div class="code-top"><span>text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>src/touchtrace/agent/app_catalog_data/skills/&lt;app-id&gt;/SKILL.md
+</code></pre></div><p>同目录上一级的 <code>catalog.json</code> 将应用 ID、名称、场景与 Skill 关联。清单项设置 <code>app_id</code> 后，运行器会把对应的应用与 Skill 内容加入本项任务。执行过程中模型也可以通过 <code>app_skill</code> 读取应用技能。</p>
+<p>文件顶部设置 <code>status: ready</code> 并填写正文后参与加载。清单在每轮开始时保存 Skill 快照，该轮使用同一份内容；编辑后开启新一轮即可使用更新。完整写法见 <a href="skill-example.html">App Skill 示例</a>。</p>
+<h2 id="section-2">具体操作与实验任务</h2>
+<p>Skill 按具体操作积累知识，例如搜索视频、打开详情、播放与暂停、收藏到默认收藏夹，以及从“我的”进入收藏内容。每个操作说明入口、执行方法、关键分支和结果判断。</p>
+<p>清单由研究者手写或批量粘贴自然语言目标。Agent 在执行时根据目标选用、组合 Skill 中的操作；同一组操作可以支持不同的实验任务。</p>
+<h2 id="section-3">推荐结构</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>内容</th>
+<th>写什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>适用任务</td>
+<td>该应用中要完成的活动</td>
+</tr>
+<tr>
+<td>页面识别</td>
+<td>页面上可观察到的标题、区域、列表和控件</td>
+</tr>
+<tr>
+<td>常见操作</td>
+<td>从当前页面进入目标功能的路径</td>
+</tr>
+<tr>
+<td>关键分支</td>
+<td>已在目标页、内容已播放或已经收藏时如何继续</td>
+</tr>
+<tr>
+<td>结果判断</td>
+<td>完成后应出现的可见状态</td>
+</tr>
+<tr>
+<td>易错点与恢复方法</td>
+<td>经操作验证后补充的恢复步骤</td>
+</tr>
+<tr>
+<td>本项状态</td>
+<td>当前内容、播放状态和已完成阶段</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-4">一个播放操作的写法</h2>
+<div class="code-block"><div class="code-top"><span>markdown</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>## 播放与暂停
+
+适用任务：开始播放当前内容、暂停和继续。
+页面识别：播放器显示内容标题与播放控制。
+操作路径：从推荐内容、书架或最近收听进入播放器。
+关键分支：已在播放器时操作当前内容；在目录中时先选择章节。
+结果判断：播放后显示暂停控件；暂停后显示播放控件。
+本项状态：内容名称、章节、播放状态。
+
+## 易错点与恢复方法
+</code></pre></div><h2 id="section-5">让 Skill 支持多种任务</h2>
+<p>按常见操作组织内容，例如“浏览推荐”“打开详情”“播放”“点赞”“收藏到默认收藏夹”“从我的页面打开收藏”。一个任务可以组合多个操作，不同清单也能使用同一份 Skill。</p>
+<p>操作知识使用页面特征和控件含义表达。具体点击坐标由模型根据当前画面定位。</p>
+<h2 id="section-6">更新方式</h2>
+<p>观察真人或 Agent 的执行结果，把稳定的页面特征、操作路径和结果判断写入 Skill。编辑后在新任务中使用更新内容，再结合运行记录继续完善。</p>
+</article>
+<div class="article-meta"><a href="sources/skills.md" download="skills.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="inertial-swipe.html"><span>上一页 ←</span><strong>惯性滑动</strong></a><a class="next" href="skill-example.html"><span>下一页 →</span><strong>App Skill 示例</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">Skill 的位置</a><a href="#section-2" class="h2">具体操作与实验任务</a><a href="#section-3" class="h2">推荐结构</a><a href="#section-4" class="h2">一个播放操作的写法</a><a href="#section-5" class="h2">让 Skill 支持多种任务</a><a href="#section-6" class="h2">更新方式</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 编写 App Skill\n\nApp Skill 是应用操作知识的 Markdown 文件。它让模型理解页面特征、常见入口、操作分支和完成条件。\n\n## Skill 的位置\n\n华为任务运行器使用的 App Skill 放在：\n\n```text\nsrc/touchtrace/agent/app_catalog_data/skills/\u003capp-id>/SKILL.md\n```\n\n同目录上一级的 `catalog.json` 将应用 ID、名称、场景与 Skill 关联。清单项设置 `app_id` 后，运行器会把对应的应用与 Skill 内容加入本项任务。执行过程中模型也可以通过 `app_skill` 读取应用技能。\n\n文件顶部设置 `status: ready` 并填写正文后参与加载。清单在每轮开始时保存 Skill 快照，该轮使用同一份内容；编辑后开启新一轮即可使用更新。完整写法见 [App Skill 示例](skill-example.md)。\n\n## 具体操作与实验任务\n\nSkill 按具体操作积累知识，例如搜索视频、打开详情、播放与暂停、收藏到默认收藏夹，以及从“我的”进入收藏内容。每个操作说明入口、执行方法、关键分支和结果判断。\n\n清单由研究者手写或批量粘贴自然语言目标。Agent 在执行时根据目标选用、组合 Skill 中的操作；同一组操作可以支持不同的实验任务。\n\n## 推荐结构\n\n| 内容 | 写什么 |\n| --- | --- |\n| 适用任务 | 该应用中要完成的活动 |\n| 页面识别 | 页面上可观察到的标题、区域、列表和控件 |\n| 常见操作 | 从当前页面进入目标功能的路径 |\n| 关键分支 | 已在目标页、内容已播放或已经收藏时如何继续 |\n| 结果判断 | 完成后应出现的可见状态 |\n| 易错点与恢复方法 | 经操作验证后补充的恢复步骤 |\n| 本项状态 | 当前内容、播放状态和已完成阶段 |\n\n## 一个播放操作的写法\n\n```markdown\n## 播放与暂停\n\n适用任务：开始播放当前内容、暂停和继续。\n页面识别：播放器显示内容标题与播放控制。\n操作路径：从推荐内容、书架或最近收听进入播放器。\n关键分支：已在播放器时操作当前内容；在目录中时先选择章节。\n结果判断：播放后显示暂停控件；暂停后显示播放控件。\n本项状态：内容名称、章节、播放状态。\n\n## 易错点与恢复方法\n```\n\n## 让 Skill 支持多种任务\n\n按常见操作组织内容，例如“浏览推荐”“打开详情”“播放”“点赞”“收藏到默认收藏夹”“从我的页面打开收藏”。一个任务可以组合多个操作，不同清单也能使用同一份 Skill。\n\n操作知识使用页面特征和控件含义表达。具体点击坐标由模型根据当前画面定位。\n\n## 更新方式\n\n观察真人或 Agent 的执行结果，把稳定的页面特征、操作路径和结果判断写入 Skill。编辑后在新任务中使用更新内容，再结合运行记录继续完善。\n"</script>
+</body></html>

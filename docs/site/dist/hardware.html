@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一套 TouchTrace 执行设备由机械臂、触控笔、摄像头、控制板和手机组成。电脑运行模型接口、硬件服务和任务清单。">
+<title>准备硬件 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html" aria-current="page">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>搭建硬件</div>
+<div class="page-title"><p class="eyebrow">搭建硬件</p><h1>准备硬件</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">设备清单</a><a href="#section-2" class="h2">摆放与连接</a><a href="#section-3" class="h2">机械设计文件</a></nav></details>
+<article class="prose"><p>一套 TouchTrace 执行设备由机械臂、触控笔、摄像头、控制板和手机组成。电脑运行模型接口、硬件服务和任务清单。</p>
+<h2 id="section-1">设备清单</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>设备</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XY 机械臂与步进电机</td>
+<td>将触控笔移动到屏幕目标位置</td>
+</tr>
+<tr>
+<td>触控笔、电磁铁与回弹结构</td>
+<td>完成落笔、保持接触和抬笔</td>
+</tr>
+<tr>
+<td>MKS DLC32 V2.1 控制板</td>
+<td>接收运动指令，驱动电机和电磁铁</td>
+</tr>
+<tr>
+<td>12 V、2 A 电源</td>
+<td>为控制板和执行机构供电</td>
+</tr>
+<tr>
+<td>USB 数据线</td>
+<td>连接电脑与控制板</td>
+</tr>
+<tr>
+<td>USB 摄像头</td>
+<td>采集手机画面</td>
+</tr>
+<tr>
+<td>手机与固定底座</td>
+<td>保持屏幕和机械臂之间的相对位置</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-2">摆放与连接</h2>
+<p>将手机竖直方向放置在底座上，固定四周。摄像头朝向屏幕中央，让整块屏幕和四角完整进入画面。触控笔垂直落向玻璃，移动范围覆盖屏幕。</p>
+<p>控制板和摄像头分别通过 USB 连接电脑；控制板接通 12 V 电源。手机与电脑接入同一局域网，用于校准页面通信。</p>
+<h2 id="section-3">机械设计文件</h2>
+<p>项目的 <code>hardware/</code> 目录保存机械设计与构建资源，<code>firmware/</code> 保存控制板配置。组装完成后，先进行 <a href="firmware.html">固件配置与电机测试</a>，再进入网页校准。</p>
+</article>
+<div class="article-meta"><a href="sources/hardware.md" download="hardware.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="workflow.html"><span>上一页 ←</span><strong>工作流程</strong></a><a class="next" href="install.html"><span>下一页 →</span><strong>安装软件</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">设备清单</a><a href="#section-2" class="h2">摆放与连接</a><a href="#section-3" class="h2">机械设计文件</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 准备硬件\n\n一套 TouchTrace 执行设备由机械臂、触控笔、摄像头、控制板和手机组成。电脑运行模型接口、硬件服务和任务清单。\n\n## 设备清单\n\n| 设备 | 作用 |\n| --- | --- |\n| XY 机械臂与步进电机 | 将触控笔移动到屏幕目标位置 |\n| 触控笔、电磁铁与回弹结构 | 完成落笔、保持接触和抬笔 |\n| MKS DLC32 V2.1 控制板 | 接收运动指令，驱动电机和电磁铁 |\n| 12 V、2 A 电源 | 为控制板和执行机构供电 |\n| USB 数据线 | 连接电脑与控制板 |\n| USB 摄像头 | 采集手机画面 |\n| 手机与固定底座 | 保持屏幕和机械臂之间的相对位置 |\n\n## 摆放与连接\n\n将手机竖直方向放置在底座上，固定四周。摄像头朝向屏幕中央，让整块屏幕和四角完整进入画面。触控笔垂直落向玻璃，移动范围覆盖屏幕。\n\n控制板和摄像头分别通过 USB 连接电脑；控制板接通 12 V 电源。手机与电脑接入同一局域网，用于校准页面通信。\n\n## 机械设计文件\n\n项目的 `hardware/` 目录保存机械设计与构建资源，`firmware/` 保存控制板配置。组装完成后，先进行 [固件配置与电机测试](firmware.md)，再进入网页校准。\n"</script>
+</body></html>

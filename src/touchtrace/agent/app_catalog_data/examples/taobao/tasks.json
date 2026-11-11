@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "app_id": "taobao",
+  "version": "0.1.6",
+  "tasks": [
+    {
+      "id": "recommend-detail-return",
+      "title": "推荐列表、商品详情与返回",
+      "scenario_id": "browse_products",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "taobao-detail-test：首页两次上滑、商品详情、返回，机械臂联测通过。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "对应详情与返回的独立视觉复核及实际动作。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认淘宝，进入首页推荐商品列表，上滑两次并记录列表变化。选择一件当前可见普通商品进入详情，记录商品标题和价格或说明，保留详情画面，然后返回商品列表并确认。若打开商品视频页，先尝试可见详情入口；仍未进入详情时返回列表，改选另一件普通商品，并记录分支和最终详情。不加购、收藏、领券、下单或分享。\n操作检查点：商品列表优先选择带标题和价格的普通商品卡片。进入媒体展示页时，点当前可见的“详情”入口并观察商品信息；入口点击无变化时重新定位后重试。仍停在媒体页则返回列表，选择另一件普通商品完成详情与返回，并记录两个商品分支。指定商品任务继续围绕指定商品执行。",
+        "success_criteria": [
+          "淘宝商品列表上滑两次有动作及内容记录。",
+          "一件商品的详情与标题、价格或说明已保存。",
+          "当前已返回淘宝商品列表。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

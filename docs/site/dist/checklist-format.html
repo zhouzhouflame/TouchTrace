@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="网页支持逐项编辑、批量粘贴自然语言任务和导入 JSON。JSON 可以一起保存应用关联、执行预算、保持时长和退出任务。">
+<title>清单格式与阶段 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html" aria-current="page">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>运行</div>
+<div class="page-title"><p class="eyebrow">运行</p><h1>清单格式与阶段</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">导入一个示例</a><a href="#section-2" class="h2">整份清单的设置</a><a href="#section-3" class="h2">每项任务的设置</a><a href="#section-4" class="h2">进入、保持、退出</a><a href="#section-5" class="h2">顺序与依赖</a></nav></details>
+<article class="prose"><p>网页支持逐项编辑、批量粘贴自然语言任务和导入 JSON。JSON 可以一起保存应用关联、执行预算、保持时长和退出任务。</p>
+<h2 id="section-1">导入一个示例</h2>
+<p>下载 <a href="downloads/mixed-starter.json">混合使用清单</a>，在任务清单网页选择“导入”，检查各项后保存。示例按听书、小红书浏览、视频播放、购物浏览组织任务。</p>
+<p>下面是一份只包含一项的最小清单：</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{
+  &quot;title&quot;: &quot;B站浏览&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;task&quot;: &quot;打开B站，浏览推荐列表，打开一个视频，播放后返回列表。&quot;,
+      &quot;app_id&quot;: &quot;bilibili&quot;,
+      &quot;max_steps&quot;: 30
+    }
+  ]
+}
+</code></pre></div><h2 id="section-2">整份清单的设置</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>清单名称</td>
+</tr>
+<tr>
+<td><code>goal</code></td>
+<td>整轮实验目标</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>任务数组</td>
+</tr>
+<tr>
+<td><code>max_run_seconds</code></td>
+<td>整轮时间上限，单位秒；0 表示不限时</td>
+</tr>
+<tr>
+<td><code>stop_on_failure</code></td>
+<td>某项失败后是否停止清单，默认 true</td>
+</tr>
+<tr>
+<td><code>shuffle</code></td>
+<td>是否随机排列任务，默认 false</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>随机种子；同一清单与种子生成相同顺序</td>
+</tr>
+<tr>
+<td><code>observe_only</code></td>
+<td>只观察模式，默认 false</td>
+</tr>
+<tr>
+<td><code>long_swipes</code></td>
+<td>启用长滑动策略，默认 true</td>
+</tr>
+<tr>
+<td><code>experiment_id</code></td>
+<td>本轮实验编号，可留空</td>
+</tr>
+</tbody>
+</table></div><p>网页中的整轮时限以分钟填写，JSON 中保存为秒。到达时限后，运行器停止发送新动作，并记录当前进度。清单提前完成时，本轮随之结束。</p>
+<h2 id="section-3">每项任务的设置</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>任务标识，省略时自动生成</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>显示名称</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>本项自然语言指令</td>
+</tr>
+<tr>
+<td><code>app_id</code></td>
+<td>应用目录中的 ID，例如 bilibili、taobao</td>
+</tr>
+<tr>
+<td><code>scenario_id</code></td>
+<td>应用目录中的场景 ID，可省略</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>是否启用，默认 true</td>
+</tr>
+<tr>
+<td><code>max_steps</code></td>
+<td>统一执行预算，默认 20，可设为 1～100</td>
+</tr>
+<tr>
+<td><code>max_runtime_seconds</code></td>
+<td>本项时间上限，包含进入、保持和退出阶段；0 表示不限时</td>
+</tr>
+<tr>
+<td><code>success_criteria</code></td>
+<td>进入阶段的完成条件，字符串数组</td>
+</tr>
+<tr>
+<td><code>hold_seconds</code></td>
+<td>保持阶段时长，单位秒</td>
+</tr>
+<tr>
+<td><code>check_interval_seconds</code></td>
+<td>保持阶段检查间隔，默认 60 秒</td>
+</tr>
+<tr>
+<td><code>hold_criteria</code></td>
+<td>保持阶段的检查条件，字符串数组</td>
+</tr>
+<tr>
+<td><code>exit_task</code></td>
+<td>保持结束后执行的退出指令</td>
+</tr>
+<tr>
+<td><code>exit_criteria</code></td>
+<td>退出阶段的完成条件，字符串数组</td>
+</tr>
+<tr>
+<td><code>depends_on</code></td>
+<td>先行任务 ID 数组</td>
+</tr>
+</tbody>
+</table></div><p><code>max_steps</code> 是本项的统一执行预算：工具调用、参数纠正、进度更新和未完成反馈都计入步数。遇到误触、页面变化或检查未通过时，Agent 会利用剩余预算继续处理。进入、保持检查和退出阶段共用该预算。一次 <code>sequence</code> 可以包含多个连续触控动作。写任务时可以直接表达操作次数，例如“连续滑动两次，打开一个商品详情，再返回”。</p>
+<h2 id="section-4">进入、保持、退出</h2>
+<p>听书、视频播放等任务可以分成三个阶段：先到达目标状态，保持一段时间，再执行结束动作。</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{
+  &quot;title&quot;: &quot;视频播放阶段示例&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;title&quot;: &quot;B站观看视频&quot;,
+      &quot;app_id&quot;: &quot;bilibili&quot;,
+      &quot;task&quot;: &quot;打开B站，从推荐列表选择一个视频并开始播放。&quot;,
+      &quot;max_steps&quot;: 40,
+      &quot;max_runtime_seconds&quot;: 600,
+      &quot;success_criteria&quot;: [&quot;已进入选中视频的播放页面&quot;],
+      &quot;hold_seconds&quot;: 120,
+      &quot;check_interval_seconds&quot;: 60,
+      &quot;hold_criteria&quot;: [&quot;当前仍为选中的视频，播放画面或进度有变化&quot;],
+      &quot;exit_task&quot;: &quot;暂停当前视频，返回推荐列表。&quot;,
+      &quot;exit_criteria&quot;: [&quot;已返回推荐列表&quot;]
+    }
+  ]
+}
+</code></pre></div><p>简单等待也可以直接写入任务：“开始播放，等待60秒，再暂停”。这种写法由模型调用 <code>wait</code>；阶段式写法由清单运行器管理保持计时与定期检查。</p>
+<h2 id="section-5">顺序与依赖</h2>
+<p>独立任务可以通过 <code>shuffle: true</code> 随机排列。有先后关系的任务通过 <code>depends_on</code> 关联，例如先收藏视频，再到收藏夹播放。被依赖的任务放在 JSON 数组中的前面；随机排列时仍保留依赖顺序。</p>
+<p>保存多份命名清单，可以分别保留不同应用组合。修改 Skill 后开启新一轮实验，运行器会为该轮保存所用的 Skill 内容。</p>
+</article>
+<div class="article-meta"><a href="sources/checklist-format.md" download="checklist-format.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="checklists.html"><span>上一页 ←</span><strong>网页任务清单</strong></a><a class="next" href="scenarios.html"><span>下一页 →</span><strong>组织使用场景</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">导入一个示例</a><a href="#section-2" class="h2">整份清单的设置</a><a href="#section-3" class="h2">每项任务的设置</a><a href="#section-4" class="h2">进入、保持、退出</a><a href="#section-5" class="h2">顺序与依赖</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 清单格式与阶段\n\n网页支持逐项编辑、批量粘贴自然语言任务和导入 JSON。JSON 可以一起保存应用关联、执行预算、保持时长和退出任务。\n\n## 导入一个示例\n\n下载 [混合使用清单](downloads/mixed-starter.json)，在任务清单网页选择“导入”，检查各项后保存。示例按听书、小红书浏览、视频播放、购物浏览组织任务。\n\n下面是一份只包含一项的最小清单：\n\n```json\n{\n  \"title\": \"B站浏览\",\n  \"items\": [\n    {\n      \"task\": \"打开B站，浏览推荐列表，打开一个视频，播放后返回列表。\",\n      \"app_id\": \"bilibili\",\n      \"max_steps\": 30\n    }\n  ]\n}\n```\n\n## 整份清单的设置\n\n| 字段 | 含义 |\n| --- | --- |\n| `title` | 清单名称 |\n| `goal` | 整轮实验目标 |\n| `items` | 任务数组 |\n| `max_run_seconds` | 整轮时间上限，单位秒；0 表示不限时 |\n| `stop_on_failure` | 某项失败后是否停止清单，默认 true |\n| `shuffle` | 是否随机排列任务，默认 false |\n| `seed` | 随机种子；同一清单与种子生成相同顺序 |\n| `observe_only` | 只观察模式，默认 false |\n| `long_swipes` | 启用长滑动策略，默认 true |\n| `experiment_id` | 本轮实验编号，可留空 |\n\n网页中的整轮时限以分钟填写，JSON 中保存为秒。到达时限后，运行器停止发送新动作，并记录当前进度。清单提前完成时，本轮随之结束。\n\n## 每项任务的设置\n\n| 字段 | 含义 |\n| --- | --- |\n| `id` | 任务标识，省略时自动生成 |\n| `title` | 显示名称 |\n| `task` | 本项自然语言指令 |\n| `app_id` | 应用目录中的 ID，例如 bilibili、taobao |\n| `scenario_id` | 应用目录中的场景 ID，可省略 |\n| `enabled` | 是否启用，默认 true |\n| `max_steps` | 统一执行预算，默认 20，可设为 1～100 |\n| `max_runtime_seconds` | 本项时间上限，包含进入、保持和退出阶段；0 表示不限时 |\n| `success_criteria` | 进入阶段的完成条件，字符串数组 |\n| `hold_seconds` | 保持阶段时长，单位秒 |\n| `check_interval_seconds` | 保持阶段检查间隔，默认 60 秒 |\n| `hold_criteria` | 保持阶段的检查条件，字符串数组 |\n| `exit_task` | 保持结束后执行的退出指令 |\n| `exit_criteria` | 退出阶段的完成条件，字符串数组 |\n| `depends_on` | 先行任务 ID 数组 |\n\n`max_steps` 是本项的统一执行预算：工具调用、参数纠正、进度更新和未完成反馈都计入步数。遇到误触、页面变化或检查未通过时，Agent 会利用剩余预算继续处理。进入、保持检查和退出阶段共用该预算。一次 `sequence` 可以包含多个连续触控动作。写任务时可以直接表达操作次数，例如“连续滑动两次，打开一个商品详情，再返回”。\n\n## 进入、保持、退出\n\n听书、视频播放等任务可以分成三个阶段：先到达目标状态，保持一段时间，再执行结束动作。\n\n```json\n{\n  \"title\": \"视频播放阶段示例\",\n  \"items\": [\n    {\n      \"title\": \"B站观看视频\",\n      \"app_id\": \"bilibili\",\n      \"task\": \"打开B站，从推荐列表选择一个视频并开始播放。\",\n      \"max_steps\": 40,\n      \"max_runtime_seconds\": 600,\n      \"success_criteria\": [\"已进入选中视频的播放页面\"],\n      \"hold_seconds\": 120,\n      \"check_interval_seconds\": 60,\n      \"hold_criteria\": [\"当前仍为选中的视频，播放画面或进度有变化\"],\n      \"exit_task\": \"暂停当前视频，返回推荐列表。\",\n      \"exit_criteria\": [\"已返回推荐列表\"]\n    }\n  ]\n}\n```\n\n简单等待也可以直接写入任务：“开始播放，等待60秒，再暂停”。这种写法由模型调用 `wait`；阶段式写法由清单运行器管理保持计时与定期检查。\n\n## 顺序与依赖\n\n独立任务可以通过 `shuffle: true` 随机排列。有先后关系的任务通过 `depends_on` 关联，例如先收藏视频，再到收藏夹播放。被依赖的任务放在 JSON 数组中的前面；随机排列时仍保留依赖顺序。\n\n保存多份命名清单，可以分别保留不同应用组合。修改 Skill 后开启新一轮实验，运行器会为该轮保存所用的 Skill 内容。\n"</script>
+</body></html>

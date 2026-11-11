@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TouchTrace 将任务推理与设备控制组织为相互配合的模块。">
+<title>系统架构 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html" aria-current="page">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>工作原理</div>
+<div class="page-title"><p class="eyebrow">工作原理</p><h1>系统架构</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">Agent 与任务清单</a><a href="#section-2" class="h2">硬件与观察服务</a><a href="#section-3" class="h2">模型提供商</a><a href="#section-4" class="h2">数据与配置位置</a></nav></details>
+<article class="prose"><p>TouchTrace 将任务推理与设备控制组织为相互配合的模块。</p>
+<h2 id="section-1">Agent 与任务清单</h2>
+<p>任务入口读取自然语言、模型配置和 App Skill，生成工具调用。清单运行器管理顺序、预算、时限、暂停和任务间共享状态。</p>
+<p>相关代码位于 <code>src/touchtrace/agent/</code> 和 <code>src/touchtrace/taskboard/</code>。</p>
+<h2 id="section-2">硬件与观察服务</h2>
+<p>硬件服务管理机械臂、摄像头、校准映射和工具接口。触控动作转换为机械臂坐标，再通过串口发给 FluidNC。摄像头画面经屏幕映射与控件识别后交给模型。</p>
+<p>相关代码位于 <code>src/touchtrace/core/</code>。服务默认使用 8048 端口，手机校准页面使用相邻的 8049 端口。</p>
+<h2 id="section-3">模型提供商</h2>
+<p><code>src/touchtrace/provider/</code> 提供模型接口，将图片、文本和工具调用与具体服务连接。用户通过 <code>models</code> 命令设置提供商和模型。</p>
+<h2 id="section-4">数据与配置位置</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.touchtrace/config.toml</code></td>
+<td>模型与用户配置</td>
+</tr>
+<tr>
+<td><code>~/.touchtrace/calibration/huawei/</code></td>
+<td>鸿蒙校准数据</td>
+</tr>
+<tr>
+<td><code>~/.touchtrace/models/</code></td>
+<td>本地视觉模型</td>
+</tr>
+<tr>
+<td><code>~/.touchtrace/log/huawei-tasks/</code></td>
+<td>自然语言任务记录</td>
+</tr>
+<tr>
+<td><code>src/touchtrace/agent/app_catalog_data/skills/</code></td>
+<td>华为任务的 App Skills</td>
+</tr>
+</tbody>
+</table></div></article>
+<div class="article-meta"><a href="sources/architecture.md" download="architecture.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="mcp.html"><span>上一页 ←</span><strong>接入自己的 Agent</strong></a><a class="next" href="commands.html"><span>下一页 →</span><strong>常用命令</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">Agent 与任务清单</a><a href="#section-2" class="h2">硬件与观察服务</a><a href="#section-3" class="h2">模型提供商</a><a href="#section-4" class="h2">数据与配置位置</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 系统架构\n\nTouchTrace 将任务推理与设备控制组织为相互配合的模块。\n\n## Agent 与任务清单\n\n任务入口读取自然语言、模型配置和 App Skill，生成工具调用。清单运行器管理顺序、预算、时限、暂停和任务间共享状态。\n\n相关代码位于 `src/touchtrace/agent/` 和 `src/touchtrace/taskboard/`。\n\n## 硬件与观察服务\n\n硬件服务管理机械臂、摄像头、校准映射和工具接口。触控动作转换为机械臂坐标，再通过串口发给 FluidNC。摄像头画面经屏幕映射与控件识别后交给模型。\n\n相关代码位于 `src/touchtrace/core/`。服务默认使用 8048 端口，手机校准页面使用相邻的 8049 端口。\n\n## 模型提供商\n\n`src/touchtrace/provider/` 提供模型接口，将图片、文本和工具调用与具体服务连接。用户通过 `models` 命令设置提供商和模型。\n\n## 数据与配置位置\n\n| 路径 | 内容 |\n| --- | --- |\n| `~/.touchtrace/config.toml` | 模型与用户配置 |\n| `~/.touchtrace/calibration/huawei/` | 鸿蒙校准数据 |\n| `~/.touchtrace/models/` | 本地视觉模型 |\n| `~/.touchtrace/log/huawei-tasks/` | 自然语言任务记录 |\n| `src/touchtrace/agent/app_catalog_data/skills/` | 华为任务的 App Skills |\n"</script>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="任务清单把多条自然语言指令组织成一次连续实验。每项独立执行，清单可以命名保存，之后重新打开运行。">
+<title>网页任务清单 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html" aria-current="page">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>运行</div>
+<div class="page-title"><p class="eyebrow">运行</p><h1>网页任务清单</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">打开网页</a><a href="#section-2" class="h2">编写与批量粘贴</a><a href="#section-3" class="h2">设置预算和时限</a><a href="#section-4" class="h2">开始、暂停和停止</a><a href="#section-5" class="h2">保存与复用</a><a href="#section-6" class="h2">清单与 Skill</a></nav></details>
+<article class="prose"><p>任务清单把多条自然语言指令组织成一次连续实验。每项独立执行，清单可以命名保存，之后重新打开运行。</p>
+<h2 id="section-1">打开网页</h2>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace huawei-agent
+</code></pre></div><p>浏览器打开 <code>http://127.0.0.1:8059/</code>。</p>
+<h2 id="section-2">编写与批量粘贴</h2>
+<p>可以逐项输入任务，也可以在“批量粘贴”中按行输入多条指令。例如：</p>
+<div class="code-block"><div class="code-top"><span>text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>打开番茄畅听，选择一本书开始播放，等待60秒后回到桌面。
+打开小红书，浏览推荐列表，点开一篇帖子，阅读后返回。
+打开B站，选择一个推荐视频播放，等待60秒后返回列表。
+打开淘宝，使用惯性滑动浏览商品，打开一个详情后返回。
+</code></pre></div><p>导入后逐项调整文本、预算和顺序。为清单起一个名字并保存，可以建立多组实验。</p>
+<h2 id="section-3">设置预算和时限</h2>
+<p>每一项有独立的执行步数预算。动作、观察与纠错共用该预算，普通执行波动会交回 Agent 继续处理。清单页面还提供执行时限设置，用于控制单项或整组的运行时间。设置分钟数后，开始前检查任务面板显示的时限。</p>
+<p>持续播放和观察任务，可以把 <code>wait</code> 直接写进任务文本。需要分阶段组织时，使用保持阶段和退出任务描述。</p>
+<h2 id="section-4">开始、暂停和停止</h2>
+<p>在任务清单区域点击“开始清单”。执行过程中可以查看模型消息、工具调用、当前进度和结果，使用同一区域的“暂停”“停止”“新一轮”控制执行。</p>
+<h2 id="section-5">保存与复用</h2>
+<p>保存多个命名清单，或使用 JSON 导入、导出在不同实验之间交换任务。可以先导入 <a href="downloads/mixed-starter.json">混合使用示例</a>，再按本次实验调整内容。字段和阶段配置见 <a href="checklist-format.html">清单格式与阶段</a>。</p>
+<h2 id="section-6">清单与 Skill</h2>
+<p>清单由研究者逐项编写或批量粘贴，应用目录提供可查阅的任务示例。</p>
+<p>清单描述本次想完成的事情；Skill 描述某个应用的页面和常见操作。Skill 保存在项目目录中，清单可以用不同目标反复调用相同应用能力。</p>
+</article>
+<div class="article-meta"><a href="sources/checklists.md" download="checklists.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="daily-use.html"><span>上一页 ←</span><strong>日常启动与重启</strong></a><a class="next" href="checklist-format.html"><span>下一页 →</span><strong>清单格式与阶段</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">打开网页</a><a href="#section-2" class="h2">编写与批量粘贴</a><a href="#section-3" class="h2">设置预算和时限</a><a href="#section-4" class="h2">开始、暂停和停止</a><a href="#section-5" class="h2">保存与复用</a><a href="#section-6" class="h2">清单与 Skill</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 网页任务清单\n\n任务清单把多条自然语言指令组织成一次连续实验。每项独立执行，清单可以命名保存，之后重新打开运行。\n\n## 打开网页\n\n```powershell\nuv run --no-dev touchtrace huawei-agent\n```\n\n浏览器打开 `http://127.0.0.1:8059/`。\n\n## 编写与批量粘贴\n\n可以逐项输入任务，也可以在“批量粘贴”中按行输入多条指令。例如：\n\n```text\n打开番茄畅听，选择一本书开始播放，等待60秒后回到桌面。\n打开小红书，浏览推荐列表，点开一篇帖子，阅读后返回。\n打开B站，选择一个推荐视频播放，等待60秒后返回列表。\n打开淘宝，使用惯性滑动浏览商品，打开一个详情后返回。\n```\n\n导入后逐项调整文本、预算和顺序。为清单起一个名字并保存，可以建立多组实验。\n\n## 设置预算和时限\n\n每一项有独立的执行步数预算。动作、观察与纠错共用该预算，普通执行波动会交回 Agent 继续处理。清单页面还提供执行时限设置，用于控制单项或整组的运行时间。设置分钟数后，开始前检查任务面板显示的时限。\n\n持续播放和观察任务，可以把 `wait` 直接写进任务文本。需要分阶段组织时，使用保持阶段和退出任务描述。\n\n## 开始、暂停和停止\n\n在任务清单区域点击“开始清单”。执行过程中可以查看模型消息、工具调用、当前进度和结果，使用同一区域的“暂停”“停止”“新一轮”控制执行。\n\n## 保存与复用\n\n保存多个命名清单，或使用 JSON 导入、导出在不同实验之间交换任务。可以先导入 [混合使用示例](downloads/mixed-starter.json)，再按本次实验调整内容。字段和阶段配置见 [清单格式与阶段](checklist-format.md)。\n\n## 清单与 Skill\n\n清单由研究者逐项编写或批量粘贴，应用目录提供可查阅的任务示例。\n\n清单描述本次想完成的事情；Skill 描述某个应用的页面和常见操作。Skill 保存在项目目录中，清单可以用不同目标反复调用相同应用能力。\n"</script>
+</body></html>

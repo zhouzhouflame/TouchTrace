@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "app_id": "settings",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "about-device-return",
+      "title": "关于本机信息查看并返回",
+      "scenario_id": "inspect_state",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：关于本机/系统版本只读查看并返回，独立验收通过。"
+          }
+        ]
+      },
+      "requirements": [
+        "关于本机可通过系统设置列表访问。"
+      ],
+      "item": {
+        "task": "打开并确认系统设置，通过可见列表找到关于本机，记录系统名称和可读版本信息，然后返回设置主列表并确认。不使用搜索输入，不修改亮度、网络、权限、导航、锁屏、USB调试或其他设置。",
+        "success_criteria": [
+          "关于本机页面和实际可读系统版本已保存。",
+          "当前回到设置主列表，未修改配置。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

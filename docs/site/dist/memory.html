@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TouchTrace 使用“单项独立上下文、清单共享少量状态、App Skill”的结构组织任务知识。">
+<title>任务记忆 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html" aria-current="page">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>定制与工具</div>
+<div class="page-title"><p class="eyebrow">定制与工具</p><h1>任务记忆</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">单项上下文</a><a href="#section-2" class="h2">清单共享状态</a><a href="#section-3" class="h2">长任务中的上下文</a><a href="#section-4" class="h2">App Skill</a><a href="#section-5" class="h2">查看结果</a></nav></details>
+<article class="prose"><p>TouchTrace 使用“单项独立上下文、清单共享少量状态、App Skill”的结构组织任务知识。</p>
+<h2 id="section-1">单项上下文</h2>
+<p>每个清单项围绕自己的目标运行，保存当前界面、最近动作、已完成阶段和待完成步骤。</p>
+<p>例如，“选择有声书并播放”的单项状态可以包括书名、章节、是否开始播放，以及后续需要等待和暂停的步骤。</p>
+<h2 id="section-2">清单共享状态</h2>
+<p>清单在任务之间传递紧凑的状态。例如上一项选中的内容、需要继续收听的播放器，以及已完成的实验阶段。下一项从自己的任务目标和共享状态开始，重新观察当前手机画面后继续执行。</p>
+<h2 id="section-3">长任务中的上下文</h2>
+<p>随着操作增加，运行器会整理较早的对话和动作，保留近期观察及进度摘要。模型通过进度工具更新完成步骤、剩余步骤、当前状态和相关事实。</p>
+<h2 id="section-4">App Skill</h2>
+<p>Skill 保存可跨任务复用的应用操作知识。任务记忆保存“这一次做到哪里”，Skill 保存“这个应用的功能怎样操作”。</p>
+<h2 id="section-5">查看结果</h2>
+<p>命令行显示任务结果和记录目录。网页清单显示各项状态、模型输出和本轮执行情况，便于对应手机实际过程。</p>
+</article>
+<div class="article-meta"><a href="sources/memory.md" download="memory.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="skill-example.html"><span>上一页 ←</span><strong>App Skill 示例</strong></a><a class="next" href="mcp.html"><span>下一页 →</span><strong>接入自己的 Agent</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">单项上下文</a><a href="#section-2" class="h2">清单共享状态</a><a href="#section-3" class="h2">长任务中的上下文</a><a href="#section-4" class="h2">App Skill</a><a href="#section-5" class="h2">查看结果</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 任务记忆\n\nTouchTrace 使用“单项独立上下文、清单共享少量状态、App Skill”的结构组织任务知识。\n\n## 单项上下文\n\n每个清单项围绕自己的目标运行，保存当前界面、最近动作、已完成阶段和待完成步骤。\n\n例如，“选择有声书并播放”的单项状态可以包括书名、章节、是否开始播放，以及后续需要等待和暂停的步骤。\n\n## 清单共享状态\n\n清单在任务之间传递紧凑的状态。例如上一项选中的内容、需要继续收听的播放器，以及已完成的实验阶段。下一项从自己的任务目标和共享状态开始，重新观察当前手机画面后继续执行。\n\n## 长任务中的上下文\n\n随着操作增加，运行器会整理较早的对话和动作，保留近期观察及进度摘要。模型通过进度工具更新完成步骤、剩余步骤、当前状态和相关事实。\n\n## App Skill\n\nSkill 保存可跨任务复用的应用操作知识。任务记忆保存“这一次做到哪里”，Skill 保存“这个应用的功能怎样操作”。\n\n## 查看结果\n\n命令行显示任务结果和记录目录。网页清单显示各项状态、模型输出和本轮执行情况，便于对应手机实际过程。\n"</script>
+</body></html>

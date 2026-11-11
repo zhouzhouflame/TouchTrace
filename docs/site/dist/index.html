@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="**面向真实手机使用行为模拟的 Benchmark 构建平台。**">
+<title>TouchTrace 是什么？ | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html" aria-current="page">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>从这里开始</div>
+<div class="page-title"><p class="eyebrow">从这里开始</p><h1>TouchTrace 是什么？</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">从任务描述到行为轨迹</a><a href="#section-2" class="h2">围绕具体使用方式组织实验</a><a href="#section-3" class="h2">可以构建什么</a><a href="#section-4" class="h2">开始搭建</a><a href="#section-5" class="h2">按使用目标阅读</a></nav></details>
+<article class="prose"><p><strong>面向真实手机使用行为模拟的 Benchmark 构建平台。</strong></p>
+<p>TouchTrace 将自然语言任务、视觉决策、机械触控结合起来，在真实手机和实际应用中构造连续、可重复的使用实验。研究者定义任务目标，Agent 观察屏幕并自主规划操作，通过触控笔完成点击、滑动与页面切换，将实验意图转化为实际发生的手机使用过程。</p>
+<p>平台以具体使用活动为基本单元，将内容浏览、信息检索、视频观看、音频收听、购物和导航等任务组织成跨应用、长程运行的实验清单。结合任务执行记录，TouchTrace 为移动 Agent 评测、交互行为研究和移动系统性能分析提供统一的实验基础。</p>
+<h2 id="section-1">从任务描述到行为轨迹</h2>
+<p>一次任务可以是“打开 B站，从热搜选择一个视频观看，收藏到默认收藏夹，再返回列表”，也可以是“打开淘宝，浏览商品并查看详情”。研究者描述目标、持续阶段与结束条件，Agent 根据当前画面选择操作路径。</p>
+<p>多条任务组成完整实验：分别设置步数、执行顺序和时限，保存清单后再次运行，对比不同模型、任务设计与设备条件下的执行表现。</p>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>组成</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>触控 Agent</td>
+<td>理解任务与实时画面，规划并执行手机操作</td>
+</tr>
+<tr>
+<td>App Skills</td>
+<td>保存应用页面、常见操作、关键分支和结果判断方法</td>
+</tr>
+<tr>
+<td>网页实验界面</td>
+<td>单条指令测试、清单编辑、批量粘贴、保存与执行</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-2">围绕具体使用方式组织实验</h2>
+<p>应用目录按应用与具体任务组织。同一个应用可以用于搜索、浏览、选择、播放或管理内容；任务目标与操作过程共同定义本次实验场景。</p>
+<p>研究者编写清单中的任务目标，Agent 在执行时读取对应 App Skill。Skill 为完成目标提供操作知识，清单决定本轮实验要完成哪些活动。</p>
+<h2 id="section-3">可以构建什么</h2>
+<ul>
+<li><strong>单应用任务实验</strong>：执行搜索、浏览、播放、收藏等具体活动。</li>
+<li><strong>跨应用连续实验</strong>：组织多种活动、停留阶段与应用切换。</li>
+<li><strong>Agent 能力评测</strong>：分析任务完成、动作数量、执行时长和异常恢复过程。</li>
+<li><strong>移动系统实验负载</strong>：重复运行明确的使用活动，结合设备侧数据分析系统表现。</li>
+</ul>
+<h2 id="section-4">开始搭建</h2>
+<p>按照 <a href="install.html">安装软件</a> 准备项目，完成 <a href="calibration.html">硬件校准</a>，再运行 <a href="first-task.html">第一个任务</a>。准备连续执行多个场景时，打开 <a href="checklists.html">网页任务清单</a>。</p>
+<p>完成首次配置后，按照 <a href="daily-use.html">日常启动与重启</a> 开始下一轮实验。定制应用操作时阅读 <a href="skill-example.html">App Skill 示例</a>，接入自己的 Agent 时阅读 <a href="mcp.html">MCP 接入</a>。</p>
+<h2 id="section-5">按使用目标阅读</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>目标</th>
+<th>阅读顺序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次搭建</td>
+<td><a href="hardware.html">硬件准备</a> → <a href="install.html">安装软件</a> → <a href="models.html">配置模型</a> → <a href="calibration.html">硬件校准</a> → <a href="first-task.html">第一个任务</a></td>
+</tr>
+<tr>
+<td>执行连续实验</td>
+<td><a href="daily-use.html">日常启动</a> → <a href="checklists.html">网页任务清单</a> → <a href="checklist-format.html">清单格式与阶段</a> → <a href="scenarios.html">场景设计</a></td>
+</tr>
+<tr>
+<td>定制 Agent</td>
+<td><a href="tools.html">触控工具</a> → <a href="skills.html">App Skill</a> → <a href="skill-example.html">B站示例</a> → <a href="memory.html">任务记忆</a> → <a href="mcp.html">MCP 接入</a></td>
+</tr>
+</tbody>
+</table></div></article>
+<div class="article-meta"><a href="sources/index.md" download="index.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><span></span><a class="next" href="physical.html"><span>下一页 →</span><strong>为什么使用机械触控？</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">从任务描述到行为轨迹</a><a href="#section-2" class="h2">围绕具体使用方式组织实验</a><a href="#section-3" class="h2">可以构建什么</a><a href="#section-4" class="h2">开始搭建</a><a href="#section-5" class="h2">按使用目标阅读</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# TouchTrace 是什么？\n\n**面向真实手机使用行为模拟的 Benchmark 构建平台。**\n\nTouchTrace 将自然语言任务、视觉决策、机械触控结合起来，在真实手机和实际应用中构造连续、可重复的使用实验。研究者定义任务目标，Agent 观察屏幕并自主规划操作，通过触控笔完成点击、滑动与页面切换，将实验意图转化为实际发生的手机使用过程。\n\n平台以具体使用活动为基本单元，将内容浏览、信息检索、视频观看、音频收听、购物和导航等任务组织成跨应用、长程运行的实验清单。结合任务执行记录，TouchTrace 为移动 Agent 评测、交互行为研究和移动系统性能分析提供统一的实验基础。\n\n## 从任务描述到行为轨迹\n\n一次任务可以是“打开 B站，从热搜选择一个视频观看，收藏到默认收藏夹，再返回列表”，也可以是“打开淘宝，浏览商品并查看详情”。研究者描述目标、持续阶段与结束条件，Agent 根据当前画面选择操作路径。\n\n多条任务组成完整实验：分别设置步数、执行顺序和时限，保存清单后再次运行，对比不同模型、任务设计与设备条件下的执行表现。\n\n| 组成 | 作用 |\n| --- | --- |\n| 触控 Agent | 理解任务与实时画面，规划并执行手机操作 |\n| App Skills | 保存应用页面、常见操作、关键分支和结果判断方法 |\n| 网页实验界面 | 单条指令测试、清单编辑、批量粘贴、保存与执行 |\n\n## 围绕具体使用方式组织实验\n\n应用目录按应用与具体任务组织。同一个应用可以用于搜索、浏览、选择、播放或管理内容；任务目标与操作过程共同定义本次实验场景。\n\n研究者编写清单中的任务目标，Agent 在执行时读取对应 App Skill。Skill 为完成目标提供操作知识，清单决定本轮实验要完成哪些活动。\n\n## 可以构建什么\n\n- **单应用任务实验**：执行搜索、浏览、播放、收藏等具体活动。\n- **跨应用连续实验**：组织多种活动、停留阶段与应用切换。\n- **Agent 能力评测**：分析任务完成、动作数量、执行时长和异常恢复过程。\n- **移动系统实验负载**：重复运行明确的使用活动，结合设备侧数据分析系统表现。\n\n## 开始搭建\n\n按照 [安装软件](install.md) 准备项目，完成 [硬件校准](calibration.md)，再运行 [第一个任务](first-task.md)。准备连续执行多个场景时，打开 [网页任务清单](checklists.md)。\n\n完成首次配置后，按照 [日常启动与重启](daily-use.md) 开始下一轮实验。定制应用操作时阅读 [App Skill 示例](skill-example.md)，接入自己的 Agent 时阅读 [MCP 接入](mcp.md)。\n\n## 按使用目标阅读\n\n| 目标 | 阅读顺序 |\n| --- | --- |\n| 首次搭建 | [硬件准备](hardware.md) → [安装软件](install.md) → [配置模型](models.md) → [硬件校准](calibration.md) → [第一个任务](first-task.md) |\n| 执行连续实验 | [日常启动](daily-use.md) → [网页任务清单](checklists.md) → [清单格式与阶段](checklist-format.md) → [场景设计](scenarios.md) |\n| 定制 Agent | [触控工具](tools.md) → [App Skill](skills.md) → [B站示例](skill-example.md) → [任务记忆](memory.md) → [MCP 接入](mcp.md) |\n"</script>
+</body></html>

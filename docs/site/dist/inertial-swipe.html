@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="`inertial_swipe` 用于商品、帖子等纵向列表的向上甩动。它在机械臂仍在移动时切断电磁铁，让触控笔抬起后页面继续滚动。">
+<title>惯性滑动 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html" aria-current="page">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>定制与工具</div>
+<div class="page-title"><p class="eyebrow">定制与工具</p><h1>惯性滑动</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">运动参数</a><a href="#section-2" class="h2">调用工具</a><a href="#section-3" class="h2">控制板配置</a></nav></details>
+<article class="prose"><p><code>inertial_swipe</code> 用于商品、帖子等纵向列表的向上甩动。它在机械臂仍在移动时切断电磁铁，让触控笔抬起后页面继续滚动。</p>
+<h2 id="section-1">运动参数</h2>
+<p>起点位于屏幕比例 <code>(0.5, 0.82)</code>，沿屏幕中央向上移动。当前参数为：</p>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>阶段</th>
+<th>行程</th>
+<th>指令速度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>慢段</td>
+<td>8 mm</td>
+<td>3000 mm/min</td>
+</tr>
+<tr>
+<td>中段</td>
+<td>8 mm</td>
+<td>6000 mm/min</td>
+</tr>
+<tr>
+<td>快段</td>
+<td>72 mm</td>
+<td>10000 mm/min</td>
+</tr>
+</tbody>
+</table></div><p>总行程为 88 mm，在总行程 29.5 mm 处触发断电。机械臂继续完成剩余行程，为运动中抬笔保留空间。</p>
+<h2 id="section-2">调用工具</h2>
+<p>工具使用空参数对象：</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{&quot;name&quot;: &quot;inertial_swipe&quot;, &quot;arguments&quot;: {}}
+</code></pre></div><p>连续执行时使用 <code>sequence</code>：</p>
+<div class="code-block"><div class="code-top"><span>json</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>{
+  &quot;actions&quot;: [
+    {&quot;tool_name&quot;: &quot;inertial_swipe&quot;, &quot;arg&quot;: {}},
+    {&quot;tool_name&quot;: &quot;inertial_swipe&quot;, &quot;arg&quot;: {}}
+  ]
+}
+</code></pre></div><p>也可以在任务中直接写：“在当前淘宝商品列表使用惯性滑动连续向上滑动两次，完成后结束。”</p>
+<h2 id="section-3">控制板配置</h2>
+<p>该动作使用 GPIO 32 驱动电磁铁，并通过实时主轴倍率进入零输出区间。控制板配置包含以下内容：</p>
+<div class="code-block"><div class="code-top"><span>yaml</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>PWM:
+  tool_num: 0
+  output_pin: gpio.32
+  speed_map: 0=0% 100=0% 500=50% 750=75% 1000=100%
+  off_on_alarm: true
+  s0_with_disable: true
+
+NoSpindle:
+</code></pre></div><p>在设备自己的完整配置中合并这些设置，再在控制板选择该配置文件。项目参考文件为 <code>firmware/coil-off.experimental.yaml</code>。当前测试设备已经完成配置。</p>
+<p>FluidNC 4.1.0 的初始化通过 <code>M6 T100</code>、<code>M6 T0</code> 切换输出通道完成。工具会在整批动作开始前核对配置并准备一次，动作结束后关闭电磁铁、恢复倍率。</p>
+</article>
+<div class="article-meta"><a href="sources/inertial-swipe.md" download="inertial-swipe.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="tools.html"><span>上一页 ←</span><strong>触控工具</strong></a><a class="next" href="skills.html"><span>下一页 →</span><strong>编写 App Skill</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">运动参数</a><a href="#section-2" class="h2">调用工具</a><a href="#section-3" class="h2">控制板配置</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 惯性滑动\n\n`inertial_swipe` 用于商品、帖子等纵向列表的向上甩动。它在机械臂仍在移动时切断电磁铁，让触控笔抬起后页面继续滚动。\n\n## 运动参数\n\n起点位于屏幕比例 `(0.5, 0.82)`，沿屏幕中央向上移动。当前参数为：\n\n| 阶段 | 行程 | 指令速度 |\n| --- | --- | --- |\n| 慢段 | 8 mm | 3000 mm/min |\n| 中段 | 8 mm | 6000 mm/min |\n| 快段 | 72 mm | 10000 mm/min |\n\n总行程为 88 mm，在总行程 29.5 mm 处触发断电。机械臂继续完成剩余行程，为运动中抬笔保留空间。\n\n## 调用工具\n\n工具使用空参数对象：\n\n```json\n{\"name\": \"inertial_swipe\", \"arguments\": {}}\n```\n\n连续执行时使用 `sequence`：\n\n```json\n{\n  \"actions\": [\n    {\"tool_name\": \"inertial_swipe\", \"arg\": {}},\n    {\"tool_name\": \"inertial_swipe\", \"arg\": {}}\n  ]\n}\n```\n\n也可以在任务中直接写：“在当前淘宝商品列表使用惯性滑动连续向上滑动两次，完成后结束。”\n\n## 控制板配置\n\n该动作使用 GPIO 32 驱动电磁铁，并通过实时主轴倍率进入零输出区间。控制板配置包含以下内容：\n\n```yaml\nPWM:\n  tool_num: 0\n  output_pin: gpio.32\n  speed_map: 0=0% 100=0% 500=50% 750=75% 1000=100%\n  off_on_alarm: true\n  s0_with_disable: true\n\nNoSpindle:\n```\n\n在设备自己的完整配置中合并这些设置，再在控制板选择该配置文件。项目参考文件为 `firmware/coil-off.experimental.yaml`。当前测试设备已经完成配置。\n\nFluidNC 4.1.0 的初始化通过 `M6 T100`、`M6 T0` 切换输出通道完成。工具会在整批动作开始前核对配置并准备一次，动作结束后关闭电磁铁、恢复倍率。\n"</script>
+</body></html>

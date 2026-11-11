@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "app_id": "amap",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "public-route-view",
+      "title": "公共地点路线信息查看",
+      "scenario_id": "route_plan",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：公共地点点选、路线概览通过；未启动真实导航。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认高德地图，从当前地图、附近分类或可见地点卡片选择一个公共地点，记录名称；点路线，确认起终点、交通方式、距离或预计时间，最终停在路线概览。不输入地址，不选家或公司，不启动真实导航。",
+        "success_criteria": [
+          "选定公共地点名称及路线来源已记录。",
+          "当前路线概览可见，交通方式、距离或预计时间至少一项清楚。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    },
+    {
+      "id": "short-simulation-exit",
+      "title": "短时模拟导航推进并退出",
+      "scenario_id": "short_simulation",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：入口文字、短时推进、退出路线概览独立验收通过，不覆盖固定45/60/75秒。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认高德，选择一个当前可见公共地点并查看驾车路线。在路线页寻找更多工具中的明确模拟导航入口，先保存含“模拟导航”文字的画面并用 update_progress 记录来源，再启动模拟。观察两次路线位置或提示，确认推进后立即使用模拟界面的退出入口结束，返回路线概览。此任务检查模拟界面，按需要观看前台设计；不计为固定时长听导航，不启动真实导航或修改GPS。",
+        "success_criteria": [
+          "明确模拟导航入口和所选公共地点路线有保存证据。",
+          "两次模拟画面显示路线位置或提示变化。",
+          "模拟已退出，当前为路线概览。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    },
+    {
+      "id": "simulation-hold-60-pending",
+      "title": "模拟导航保持60秒（待补验证）",
+      "scenario_id": "simulation_navigation",
+      "visual_dependence": "low",
+      "verification": {
+        "status": "candidate",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "目前只验证短时模拟，固定60秒保持候选。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开高德并确认目标 App，选择可见公共地点路线，从明确模拟导航入口启动，记录路线与初始提示，确认推进后调用 finish_task。",
+        "success_criteria": [
+          "模拟入口与路线明确且已经推进。"
+        ],
+        "hold_seconds": 60,
+        "check_interval_seconds": 30,
+        "hold_criteria": [
+          "同一路线模拟仍运行，位置或提示相对前次变化。"
+        ],
+        "exit_task": "退出当前模拟导航，确认回到路线概览或地图。",
+        "exit_criteria": [
+          "模拟已结束，当前为地图或路线概览。"
+        ],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

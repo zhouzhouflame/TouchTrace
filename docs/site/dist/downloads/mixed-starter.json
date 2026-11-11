@@ -1,0 +1,41 @@
+{
+  "title": "听书与浏览交替使用",
+  "goal": "穿插听书、小红书、视频和购物活动",
+  "max_run_seconds": 1800,
+  "stop_on_failure": false,
+  "shuffle": false,
+  "items": [
+    {
+      "id": "audio",
+      "title": "听书",
+      "app_id": "fanqie-audio",
+      "task": "打开番茄畅听，从最近收听或推荐中选择一本书并开始播放，等待60秒，然后暂停并回到桌面。",
+      "max_steps": 40,
+      "max_runtime_seconds": 420
+    },
+    {
+      "id": "posts",
+      "title": "浏览帖子",
+      "app_id": "xiaohongshu",
+      "task": "打开小红书，滑动推荐列表两次，打开一篇帖子，滑动正文一次，再返回推荐列表。",
+      "max_steps": 30,
+      "max_runtime_seconds": 360
+    },
+    {
+      "id": "video",
+      "title": "观看视频",
+      "app_id": "bilibili",
+      "task": "打开B站，从推荐列表选择一个视频播放，等待60秒，然后暂停并返回推荐列表。",
+      "max_steps": 40,
+      "max_runtime_seconds": 420
+    },
+    {
+      "id": "shopping",
+      "title": "浏览商品",
+      "app_id": "taobao",
+      "task": "打开淘宝主页，连续向上惯性滑动两次，打开一个商品详情，查看后返回商品列表。",
+      "max_steps": 30,
+      "max_runtime_seconds": 360
+    }
+  ]
+}

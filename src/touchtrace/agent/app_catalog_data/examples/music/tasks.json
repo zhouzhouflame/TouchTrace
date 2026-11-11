@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "app_id": "music",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "same-track-60-pending",
+      "title": "同曲收听60秒并暂停（待准备素材）",
+      "scenario_id": "play_music",
+      "visual_dependence": "low",
+      "verification": {
+        "status": "candidate",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "推荐曲出现版权会员提示。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "可见试听播放器进度。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "无触控期间自动换曲，不能据此证明同曲60秒。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "暂停动作有HDC证据。"
+          }
+        ]
+      },
+      "requirements": [
+        "事先准备已确认可完整播放的本地或已授权测试音频。"
+      ],
+      "item": {
+        "task": "打开华为音乐，选择已确认可完整播放且剩余时间足够的测试曲目，记录曲名和起始进度，确认播放后调用 finish_task。推荐列表无VIP字样或播放器显示总时长均不代表有整曲播放权限；会员或试听限制出现时报告准备不足。",
+        "success_criteria": [
+          "所选测试曲目具备完整播放条件，播放器及进度可见。"
+        ],
+        "hold_seconds": 60,
+        "check_interval_seconds": 30,
+        "hold_criteria": [
+          "同一曲目进度持续推进，没有试听结束或自动换曲。"
+        ],
+        "exit_task": "暂停当前曲目并保存确认画面，不仅按Home离开。",
+        "exit_criteria": [
+          "当前曲目已暂停或自然结束。"
+        ],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

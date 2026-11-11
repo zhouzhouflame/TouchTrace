@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="清单围绕具体使用目标组织浏览、搜索、播放、管理内容与应用切换等活动。">
+<title>组织使用场景 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html" aria-current="page">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>运行</div>
+<div class="page-title"><p class="eyebrow">运行</p><h1>组织使用场景</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">按具体使用目标组织任务</a><a href="#section-2" class="h2">穿插阶段</a><a href="#section-3" class="h2">编写任务的三个要素</a></nav></details>
+<article class="prose"><p>清单围绕具体使用目标组织浏览、搜索、播放、管理内容与应用切换等活动。</p>
+<h2 id="section-1">按具体使用目标组织任务</h2>
+<p>同一个应用可以承载不同任务。例如在 B站搜索视频、观看内容、收藏视频和管理收藏夹，分别包含不同的操作路径与结束条件。使用方式由任务描述确定。</p>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>场景</th>
+<th>可写入清单的任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>挑选音频内容</td>
+<td>浏览推荐，打开书籍或节目，查看章节或简介</td>
+</tr>
+<tr>
+<td>持续收听</td>
+<td>开始播放，等待一段时间，按任务继续或暂停</td>
+</tr>
+<tr>
+<td>视频浏览</td>
+<td>查看推荐或热搜入口，选择视频，播放并返回</td>
+</tr>
+<tr>
+<td>图文阅读</td>
+<td>打开帖子，滑动正文，返回列表继续浏览</td>
+</tr>
+<tr>
+<td>购物浏览</td>
+<td>滑动商品列表，打开详情，查看后返回</td>
+</tr>
+<tr>
+<td>导航查看</td>
+<td>打开已有路线或目的地入口，查看路线与导航页面</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-2">穿插阶段</h2>
+<p>可以先挑选一本书，再保持收听，同时切换到其他应用浏览；也可以从浏览视频切换到持续播放，再进入购物列表。</p>
+<p>使用清单的顺序编辑或随机顺序设置，将这些阶段安排为不同的实验组合。</p>
+<h2 id="section-3">编写任务的三个要素</h2>
+<ol>
+<li>起始目标：打开哪个应用，进入哪个页面。</li>
+<li>主要活动：浏览、选择、播放、等待或查看。</li>
+<li>结束条件：回到列表、暂停播放、保持当前内容或返回桌面。</li>
+</ol>
+<p>例如：“打开小红书，从当前可见入口进入热搜，选择一个话题，打开一篇帖子，滑动正文两次，返回话题列表后结束。”</p>
+</article>
+<div class="article-meta"><a href="sources/scenarios.md" download="scenarios.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="checklist-format.html"><span>上一页 ←</span><strong>清单格式与阶段</strong></a><a class="next" href="tools.html"><span>下一页 →</span><strong>触控工具</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">按具体使用目标组织任务</a><a href="#section-2" class="h2">穿插阶段</a><a href="#section-3" class="h2">编写任务的三个要素</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 组织使用场景\n\n清单围绕具体使用目标组织浏览、搜索、播放、管理内容与应用切换等活动。\n\n## 按具体使用目标组织任务\n\n同一个应用可以承载不同任务。例如在 B站搜索视频、观看内容、收藏视频和管理收藏夹，分别包含不同的操作路径与结束条件。使用方式由任务描述确定。\n\n| 场景 | 可写入清单的任务 |\n| --- | --- |\n| 挑选音频内容 | 浏览推荐，打开书籍或节目，查看章节或简介 |\n| 持续收听 | 开始播放，等待一段时间，按任务继续或暂停 |\n| 视频浏览 | 查看推荐或热搜入口，选择视频，播放并返回 |\n| 图文阅读 | 打开帖子，滑动正文，返回列表继续浏览 |\n| 购物浏览 | 滑动商品列表，打开详情，查看后返回 |\n| 导航查看 | 打开已有路线或目的地入口，查看路线与导航页面 |\n\n## 穿插阶段\n\n可以先挑选一本书，再保持收听，同时切换到其他应用浏览；也可以从浏览视频切换到持续播放，再进入购物列表。\n\n使用清单的顺序编辑或随机顺序设置，将这些阶段安排为不同的实验组合。\n\n## 编写任务的三个要素\n\n1. 起始目标：打开哪个应用，进入哪个页面。\n2. 主要活动：浏览、选择、播放、等待或查看。\n3. 结束条件：回到列表、暂停播放、保持当前内容或返回桌面。\n\n例如：“打开小红书，从当前可见入口进入热搜，选择一个话题，打开一篇帖子，滑动正文两次，返回话题列表后结束。”\n"</script>
+</body></html>

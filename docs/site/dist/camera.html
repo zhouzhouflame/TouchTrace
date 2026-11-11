@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="相机调整入口集中提供画面预览、对齐参考线、对焦和相机映射校准。">
+<title>调整摄像头 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html" aria-current="page">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>配置</div>
+<div class="page-title"><p class="eyebrow">配置</p><h1>调整摄像头</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">打开相机入口</a><a href="#section-2" class="h2">调整画面</a><a href="#section-3" class="h2">重新对焦与测量</a><a href="#section-4" class="h2">选择校准流程</a></nav></details>
+<article class="prose"><p>相机调整入口集中提供画面预览、对齐参考线、对焦和相机映射校准。</p>
+<h2 id="section-1">打开相机入口</h2>
+<p>保持硬件服务运行，在项目目录另开 PowerShell：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace huawei-camera
+</code></pre></div><h2 id="section-2">调整画面</h2>
+<p>让手机屏幕占据足够大的画面区域，四个角都能看到。参考水平与垂直网格调整手机和相机的角度，再检查边角文字与导航按键是否清楚。</p>
+<p>预览支持参考线显示、透明度调整和旋转，便于观察屏幕与画面的对应关系。</p>
+<h2 id="section-3">重新对焦与测量</h2>
+<p>点击“开始相机单独校准”，按照页面显示连接手机网页、完成对焦、相机映射和点击验证。更新后的映射会用于后续 Agent 画面和触控坐标。</p>
+<h2 id="section-4">选择校准流程</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>调整内容</th>
+<th>使用入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看画面、调整参考线</td>
+<td>相机预览</td>
+</tr>
+<tr>
+<td>调整焦距、相机位置或角度</td>
+<td>相机单独校准</td>
+</tr>
+<tr>
+<td>移动手机、底座或机械臂</td>
+<td>完整硬件校准</td>
+</tr>
+</tbody>
+</table></div></article>
+<div class="article-meta"><a href="sources/camera.md" download="camera.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="calibration.html"><span>上一页 ←</span><strong>硬件校准</strong></a><a class="next" href="first-task.html"><span>下一页 →</span><strong>第一个任务</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">打开相机入口</a><a href="#section-2" class="h2">调整画面</a><a href="#section-3" class="h2">重新对焦与测量</a><a href="#section-4" class="h2">选择校准流程</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 调整摄像头\n\n相机调整入口集中提供画面预览、对齐参考线、对焦和相机映射校准。\n\n## 打开相机入口\n\n保持硬件服务运行，在项目目录另开 PowerShell：\n\n```powershell\nuv run --no-dev touchtrace huawei-camera\n```\n\n## 调整画面\n\n让手机屏幕占据足够大的画面区域，四个角都能看到。参考水平与垂直网格调整手机和相机的角度，再检查边角文字与导航按键是否清楚。\n\n预览支持参考线显示、透明度调整和旋转，便于观察屏幕与画面的对应关系。\n\n## 重新对焦与测量\n\n点击“开始相机单独校准”，按照页面显示连接手机网页、完成对焦、相机映射和点击验证。更新后的映射会用于后续 Agent 画面和触控坐标。\n\n## 选择校准流程\n\n| 调整内容 | 使用入口 |\n| --- | --- |\n| 查看画面、调整参考线 | 相机预览 |\n| 调整焦距、相机位置或角度 | 相机单独校准 |\n| 移动手机、底座或机械臂 | 完整硬件校准 |\n"</script>
+</body></html>

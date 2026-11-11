@@ -1,0 +1,2320 @@
+{
+  "version": 2,
+  "device_snapshot": {
+    "date": "2026-11-04",
+    "device": "华为畅享 90 Pro Max / HarmonyOS 6.1",
+    "note": "安装信息来自本次手机包名列表快照，不代表其他手机或当前实时安装状态。",
+    "partial_refresh_date": "2026-11-06",
+    "partial_refresh_apps": [
+      "fanqie-audio",
+      "ximalaya",
+      "xiaoyuzhou"
+    ]
+  },
+  "definition": "按应用查找具体任务，将浏览、选择、播放、搜索等活动组合为实验。同一应用可以承载不同的使用目标与操作过程。",
+  "benchmark_note": "任务示例参考移动 Agent benchmark 的任务覆盖、操作描述和检查点设计。应用目录按具体使用任务组织。",
+  "sources": [
+    {
+      "id": "androidworld",
+      "title": "AndroidWorld",
+      "url": "https://github.com/google-research/android_world",
+      "note": "参考其可参数化任务、应用覆盖与状态验证设计。"
+    },
+    {
+      "id": "androidcontrol",
+      "title": "AndroidControl",
+      "url": "https://github.com/google-research/google-research/blob/master/android_control/README.md",
+      "note": "参考真人任务演示中的目标、逐步指令、动作及界面记录方式。"
+    },
+    {
+      "id": "spa_bench",
+      "title": "SPA-Bench",
+      "url": "https://ai-agents-2030.github.io/SPA-Bench/",
+      "note": "参考单应用与跨应用任务组织，以及人工轨迹和关键组件检查。"
+    },
+    {
+      "id": "mobile_bench",
+      "title": "Mobile-Bench",
+      "url": "https://aclanthology.org/2024.acl-long.478/",
+      "note": "参考多任务编排与 CheckPoint 关键步骤评价。"
+    },
+    {
+      "id": "pcmark_android",
+      "title": "PCMark for Android Work 3.0",
+      "url": "https://benchmarks.ul.com/pcmark-android",
+      "note": "参考网页浏览、视频、文档和照片处理等日常使用负载。"
+    }
+  ],
+  "apps": [
+    {
+      "id": "taobao",
+      "name": "淘宝",
+      "aliases": [
+        "淘宝",
+        "taobao"
+      ],
+      "bundle": "com.taobao.taobao4hmos",
+      "availability": "verified",
+      "verified_scope": "已验证首页列表、两次上滑、商品详情与返回；2026-11-04三项清单联测中详情和最终列表再次通过独立视觉复核。商品视频、下单等功能未验证。",
+      "scenarios": [
+        {
+          "id": "browse_products",
+          "title": "商品列表和详情浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从首页点选推荐商品；先上滑列表两次，再打开一件商品查看标题或详情，返回原商品列表。",
+          "requirements": "可浏览商品",
+          "entry_checkpoint": "商品列表可见",
+          "exit_checkpoint": "返回列表",
+          "source_ids": [
+            "spa_bench",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "success_criteria": [
+            "商品详情曾出现并有证据",
+            "最终回到商品列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "product_video",
+          "title": "商品视频与信息查看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开商品的视频或详情页，查看商品画面与说明，再返回首页列表。",
+          "requirements": "可直接访问的商品；不涉及付款",
+          "entry_checkpoint": "商品页可见",
+          "exit_checkpoint": "返回列表",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "视频自动播放或少点击不改变该场景对视觉信息的需求。",
+          "rationale": "视频自动播放或少点击不改变该场景对视觉信息的需求。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "已验证首页浏览、上滑、打开商品、返回列表；未验证下单等功能。",
+          "artifact": "agent-collection-validation/20261104-half-hour-rerun/report.json",
+          "note": "采集匹配不独立证明全部应用语义目标成功；范围依据对应任务轨迹与摄像头观察。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "首页两次上滑、详情画面、返回列表",
+          "artifact": "benchmark-framework-20261104/combined-long/progress.json",
+          "validation_artifact": "benchmark-framework-20261104/combined-long/validation.json",
+          "item_id": "taobao-detail-test",
+          "tool_calls": 6,
+          "acknowledged_gestures": 7,
+          "verifier": "separate_visual_model_review",
+          "note": "三项合计23/23动作与采集记录对应；应用语义复核和动作采集对应分别记录。保持为间隔检查，不证明连续每一刻状态或实际声音。"
+        }
+      ]
+    },
+    {
+      "id": "bilibili",
+      "name": "B站",
+      "aliases": [
+        "B站",
+        "bilibili"
+      ],
+      "bundle": "yylx.danmaku.bili",
+      "availability": "verified",
+      "verified_scope": "机械臂已验证推荐/热门选片与正片推进；11月4日有20秒配置保持及暂停退出记录，11月5日暂停仍有失败。2026-11-06 HDC补测热门选片→播放约39秒→暂停保持00:39→返回热门列表成功。完整新版任务按HDC验证，机械臂同链待复测；热搜词、纯音频和后台播放分别待验。",
+      "scenarios": [
+        {
+          "id": "browse_watch",
+          "title": "推荐浏览与观看视频",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "在首页推荐上滑两次，点开一个可直接播放的视频，比较前后画面或进度，再返回推荐列表。",
+          "requirements": "可访问内容",
+          "entry_checkpoint": "推荐页可见",
+          "exit_checkpoint": "返回推荐列表",
+          "source_ids": [
+            "spa_bench",
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "success_criteria": [
+            "可播放视频曾打开并有进度或主体画面变化证据",
+            "最终回到推荐列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "audio_listen",
+          "title": "以声音为主的内容播放",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "点选已准备的纯口述视频并开始播放，确认标题及播放进度；进入播放状态后结束进入阶段。 若本项设置保持时长，开始前确认内容剩余时长足够并预留观察/验证耗时；指定内容不足时记录受阻，不擅自替换。",
+          "requirements": "已选择无需观看图像即可理解的内容；鸿蒙版本的播放方式需验证；内容剩余时长须覆盖实际保持时长并留出模型观察和验证余量，不使用固定十分钟门槛",
+          "entry_checkpoint": "音频内容已开始播放",
+          "exit_checkpoint": "本段持续到明确暂停或切换内容",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "普通视频观看不属于此类；是否后台播放需单独验证，不能从前台包名证明声音在持续。 持续时长包含任务所需保持阶段；内容提前结束不能伪装成全程成功，重播或换内容需任务明确允许。",
+          "rationale": "普通视频观看不属于此类；是否后台播放需单独验证，不能从前台包名证明声音在持续。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍为同一内容，当前播放进度比前次已确认进度增加；看不到进度或变化则标未知",
+            "尚未提前播完、进入重播/推荐层或跳到不符合任务的新内容；发生时记录实际结束，未经任务允许不重播或换内容补时"
+          ],
+          "exit_task": "暂停当前视频，确认暂停状态。 先确认暂停再按任务离开，不能仅按Home就假定后台停止；已提前结束则如实报告，不点击重播。",
+          "exit_criteria": [
+            "当前视频已暂停"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "指定纯口述内容标题可见",
+            "播放进度或主体画面在两次观察间推进"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "hot_topic_watch",
+          "title": "点选热榜话题并观看相关视频",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开当前可见的热门/热搜榜（可通过搜索图标进入，但不输入文字），点选一个话题，记录话题名称，打开相关可播放视频，确认画面或进度变化，再返回该话题结果。没有热榜或相关视频时报告受阻，不用普通推荐替代。",
+          "requirements": "当前版本提供可点热榜或热门话题，相关内容可播放；无需键盘输入",
+          "entry_checkpoint": "热榜标题和所选话题可见",
+          "exit_checkpoint": "返回所选话题结果",
+          "success_criteria": [
+            "热榜与选中话题有证据",
+            "相关视频已播放并观察到进度或主体画面变化",
+            "最终返回所选话题结果"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "source_ids": [
+            "spa_bench",
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务目标与检查点结构；热榜视觉候选入口待实机验证，不是原基准已验证的鸿蒙任务。",
+          "note": "只有搜索输入框或普通推荐时，不能声称完成热搜任务。",
+          "rationale": "按话题选择和观看视频需要前台视觉信息。",
+          "input_policy": "只点选可见热词，不默认打字；热榜是实时内容，不缓存为永久答案。"
+        },
+        {
+          "id": "popular_watch",
+          "title": "热门榜单点选视频",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从桌面打开B站，进入当前可见的顶部热门页，先保存热门来源证据，再点选一个热门视频，观察正片画面或进度推进，停留在播放页；不输入文字。没有热门入口则报告受阻，不用推荐页代替。",
+          "requirements": "B站热门入口和可播放视频可见",
+          "entry_checkpoint": "顶部热门页可见",
+          "exit_checkpoint": "选中的热门视频正在播放",
+          "success_criteria": [
+            "可见热门来源及所选视频的证据",
+            "视频正片画面或进度在观察之间推进"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "source_ids": [
+            "spa_bench",
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务目标与检查点；本机热门视频链路于2026-11-04机械测试通过，不代表热搜词链路。",
+          "note": "热门视频和按指定热词刷视频是不同任务。",
+          "rationale": "选择并观看视频需要前台视觉信息。",
+          "input_policy": "只点当前热门入口和视频，不默认输入文字。"
+        },
+        {
+          "id": "popular_watch_hold",
+          "title": "热门长视频保持与暂停退出",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从顶部热门列表点选可直接播放的视频，确认其剩余时长覆盖本项实际保持时长并预留模型观察、验证与动作耗时。保存热门来源及视频时长证据，再观察正片画面或进度推进，停留播放页；保持与退出由后续阶段处理，不自行提前退出。",
+          "requirements": "热门入口可用，内容剩余时长足够，允许直接播放；无固定十分钟门槛",
+          "entry_checkpoint": "所选热门视频开始播放",
+          "exit_checkpoint": "先暂停并留证，再回到手机桌面",
+          "success_criteria": [
+            "有热门列表选择视频的来源画面",
+            "所选视频的正片画面或播放进度在观察之间推进"
+          ],
+          "typing_required": false,
+          "hold_seconds": 20,
+          "check_interval_seconds": 10,
+          "hold_criteria": [
+            "仍在所选视频播放页，间隔的两次观察中正片画面或播放时间推进，不仅是弹幕变化；提前结束或换到不符合任务的新内容时记录受阻，不自动重播补时"
+          ],
+          "exit_task": "先暂停本段视频并保存暂停状态画面，再返回手机桌面；不能把返回桌面当作已经暂停，不清理应用。",
+          "exit_criteria": [
+            "有播放器暂停状态的画面证据",
+            "最终显示手机桌面"
+          ],
+          "support_status": "basic_verified",
+          "verification_scope": "11月4日机械臂20秒配置保持联测通过，但随后暂停有失败；11月6日HDC热门选片约39秒、暂停与返回列表完整通过。新tasks.json中的30秒任务标HDC验证，机械臂复测待做。",
+          "source_ids": [
+            "spa_bench",
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴分阶段目标与检查点；具体本机三阶段联测已记录，标签为研究设计预期。",
+          "note": "实际内容与时长按当前页面选择；可见视频播放不证明真实声音。",
+          "rationale": "观看视频需要前台视觉信息，即使保持阶段没有触控。",
+          "input_policy": "点选可见热门长内容，不输入文字。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "已验证首页推荐、上滑、打开视频和查看播放画面；仅听音频场景尚未验证。",
+          "artifact": "agent-collection-validation/20261104-half-hour-rerun/report.json",
+          "note": "采集匹配不独立证明全部应用语义目标成功；范围依据对应任务轨迹与摄像头观察。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "桌面打开B站，进入顶部热门，点首个热门视频，观察正片画面推进",
+          "artifact": "benchmark-framework-20261104/individual-tests/143951-bili_hot/result.json",
+          "verifier": "separate_visual_model_review",
+          "tool_calls": 4,
+          "physical_taps": 3,
+          "note": "不是热搜词/话题路径，也未验证返回或暂停。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "长视频进入、保存记忆后停止重建与恢复复核、保持检查、暂停再回桌面",
+          "artifact": "benchmark-framework-20261104/combined-long/progress.json",
+          "validation_artifact": "benchmark-framework-20261104/combined-long/validation.json",
+          "item_id": "bilibili-stage-test",
+          "tool_calls": 19,
+          "acknowledged_gestures": 10,
+          "verifier": "separate_visual_model_review",
+          "note": "三项合计23/23动作与采集记录对应；应用语义复核和动作采集对应分别记录。保持为间隔检查，不证明连续每一刻状态或实际声音。"
+        }
+      ]
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书",
+      "aliases": [
+        "小红书",
+        "xiaohongshu"
+      ],
+      "bundle": "com.xingin.xhs_hos",
+      "availability": "verified",
+      "verified_scope": "已验证推荐、帖子正文/评论滑动和返回；2026-11-04三项清单联测再次通过帖子内容和最终推荐列表视觉复核。热搜、视频与发布互动未验证。",
+      "scenarios": [
+        {
+          "id": "post_read",
+          "title": "推荐与帖子阅读",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "在发现/推荐列表上滑两次，点开一篇可浏览帖子，查看正文或评论，再返回来源列表。",
+          "requirements": "可浏览的帖子",
+          "entry_checkpoint": "推荐列表可见",
+          "exit_checkpoint": "返回推荐列表",
+          "source_ids": [
+            "spa_bench",
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "success_criteria": [
+            "帖子正文或评论曾出现并有证据",
+            "最终回到推荐列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "video_watch",
+          "title": "视频帖子观看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开一个可播放的视频帖子，观察内容变化，再返回列表。",
+          "requirements": "可播放的帖子",
+          "entry_checkpoint": "视频帖子已打开",
+          "exit_checkpoint": "返回列表",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "播放过程不点击不等于前台信息无用。",
+          "rationale": "播放过程不点击不等于前台信息无用。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "已验证推荐列表、打开帖子、滑动和返回；未验证登录、发布或互动。",
+          "artifact": "agent-collection-validation/20261104-half-hour-rerun/report.json",
+          "note": "采集匹配不独立证明全部应用语义目标成功；范围依据对应任务轨迹与摄像头观察。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "推荐帖子正文或评论滑动、保存证据并返回列表",
+          "artifact": "benchmark-framework-20261104/combined-long/progress.json",
+          "validation_artifact": "benchmark-framework-20261104/combined-long/validation.json",
+          "item_id": "xiaohongshu-post-test",
+          "tool_calls": 9,
+          "acknowledged_gestures": 6,
+          "verifier": "separate_visual_model_review",
+          "note": "三项合计23/23动作与采集记录对应；应用语义复核和动作采集对应分别记录。保持为间隔检查，不证明连续每一刻状态或实际声音。"
+        }
+      ]
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "aliases": [
+        "微信",
+        "wechat"
+      ],
+      "bundle": "com.tencent.wechat",
+      "availability": "installed",
+      "verified_scope": "当前手机已安装；本轮机械测试停在必需密码登录页，准备状态login_required。未进入视频号、聊天或通话，不等于这些功能不受支持。",
+      "scenarios": [
+        {
+          "id": "history",
+          "title": "聊天记录浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开已准备的测试聊天，浏览两屏历史内容，再返回会话列表。",
+          "requirements": "已登录测试账号；已准备测试聊天记录",
+          "entry_checkpoint": "测试聊天页面可见",
+          "exit_checkpoint": "返回会话列表",
+          "source_ids": [
+            "spa_bench",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "本机本轮登录未准备，需先由用户完成登录后再验证该场景。",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回会话列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "preparation_status": "login_required"
+        },
+        {
+          "id": "video_call",
+          "title": "视频通话观看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "仅进入已授权并已准备的测试视频通话，确认已接通；缺测试联系人或对方未接通则报告受阻。",
+          "requirements": "微信已登录；明确指定并同意接听的测试联系人；通话操作需用户明确纳入任务",
+          "entry_checkpoint": "视频通话已接通",
+          "exit_checkpoint": "已挂断并返回聊天页",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "固定画面、长时间不点屏幕仍可能需要持续看对方，不能按低点击频率判低交互。 本机本轮登录未准备，需先由用户完成登录后再验证该场景。",
+          "rationale": "固定画面、长时间不点屏幕仍可能需要持续看对方，不能按低点击频率判低交互。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍显示已接通测试通话，未结束或断线"
+          ],
+          "exit_task": "挂断本次测试视频通话，确认离开通话界面。",
+          "exit_criteria": [
+            "通话已结束，测试会话或通话列表可见"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "测试视频通话已接通，通话计时或明确接通状态可见"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "preparation_status": "login_required"
+        },
+        {
+          "id": "voice_call",
+          "title": "已接通语音通话",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "仅进入已授权并已准备的测试语音通话，确认接通；进入通话状态后结束进入阶段。",
+          "requirements": "微信已登录；测试联系人；明确授权呼叫；只需声音的任务目标",
+          "entry_checkpoint": "语音通话已接通",
+          "exit_checkpoint": "持续阶段至明确结束通话指令；建立通话和挂断另分阶段",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "仅在任务以听说为主的持续阶段预期低视觉依赖；不代表实际目光已测量。 本机本轮登录未准备，需先由用户完成登录后再验证该场景。",
+          "rationale": "仅在任务以听说为主的持续阶段预期低视觉依赖；不代表实际目光已测量。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍显示已接通测试通话；实际声音如无证据保持未知"
+          ],
+          "exit_task": "挂断本次测试语音通话，确认已经结束。",
+          "exit_criteria": [
+            "通话已结束，测试会话或列表可见"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "测试语音通话已接通，通话计时或明确接通状态可见"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "preparation_status": "login_required"
+        },
+        {
+          "id": "channels_watch",
+          "title": "视频号推荐浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从发现页点选视频号，查看推荐视频并上滑切换两次，确认内容变化后返回发现页；不输入、不点赞、不关注、不发消息。",
+          "requirements": "微信已登录，视频号入口与可浏览内容可用",
+          "entry_checkpoint": "视频号推荐可见",
+          "exit_checkpoint": "返回发现页",
+          "success_criteria": [
+            "视频号内容曾显示并有不同内容的证据",
+            "最终返回发现页"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴中文应用任务设计；本机视频号入口待验证。",
+          "note": "浏览不包含社交互动。 本机本轮登录未准备，需先由用户完成登录后再验证该场景。",
+          "rationale": "观看视频需要视觉。",
+          "input_policy": "现有入口点选，不默认打字。",
+          "preparation_status": "login_required"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "blocked",
+          "scope": "仅确认必需密码登录页，没有可关闭邀请或访客入口",
+          "artifact": "benchmark-framework-20261104/individual-tests/145047-wechat_channels/result.json",
+          "note": "未认证、未发消息、未进入视频号；用户本轮不登录。"
+        }
+      ],
+      "preparation_status": "login_required",
+      "preparation_note": "2026-11-04 实机打开后为必需密码登录页，无可关闭邀请或访客入口；用户本轮暂不登录。登录后的具体功能需再验证。"
+    },
+    {
+      "id": "pinduoduo",
+      "name": "拼多多",
+      "aliases": [
+        "拼多多",
+        "pinduoduo"
+      ],
+      "bundle": "com.xunmeng.pinduoduo.hos",
+      "availability": "verified",
+      "verified_scope": "机械臂已验证首页推荐两次上滑。2026-11-06 HDC补测关闭推广弹窗、三次列表上滑、进入商品详情成功，可读标题价格评价，无需补登录；返回尝试仍停详情。纯列表可复用，详情并返回任务仍候选。",
+      "scenarios": [
+        {
+          "id": "browse_products",
+          "title": "商品列表和详情浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开首页，上滑商品列表三次，打开一件商品查看详情，再返回列表。",
+          "requirements": "推荐列表可用且商品详情允许访问；本机当前详情登录/网络阻挡尚未解除",
+          "entry_checkpoint": "商品列表可见",
+          "exit_checkpoint": "返回列表",
+          "source_ids": [
+            "spa_bench",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "当前已能进入本次商品详情，返回尚未通过；无需补登录不等于所有商品/购买功能均可访问。",
+          "rationale": "停在商品页但不操作不能直接标为低交互，应保留无法确定。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "preparation_status": "detail_access_blocked",
+          "verification_scope": "11月6日HDC成功进入商品详情，可读标题价格评价；返回仍停详情，整个返回合同未通过。"
+        },
+        {
+          "id": "guest_feed",
+          "title": "访客推荐列表浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开拼多多首页的访客推荐列表，关闭可见且可跳过的登录或活动邀请，上滑商品列表两次，确认商品卡片内容变化，停留推荐列表；不打开商品详情，不登录，不购买。",
+          "requirements": "访客推荐商品列表可见；不要求详情访问或登录",
+          "entry_checkpoint": "推荐商品列表可见",
+          "exit_checkpoint": "完成两次上滑后仍在推荐列表",
+          "success_criteria": [
+            "访客推荐商品列表已显示",
+            "两次上滑已执行且前后商品卡片内容变化",
+            "最终仍在推荐列表；未执行账号认证或商品详情操作"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "verification_scope": "11月4日机械臂列表两次上滑有证据；11月6日HDC关闭推广并上滑列表成功，只覆盖列表浏览。",
+          "source_ids": [
+            "spa_bench",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴购物浏览任务与检查点；仅访客列表部分获得本机机械轨迹证据。",
+          "note": "普通列表浏览成功不等于详情访问成功；批量滑动只对批末可见变化作证。",
+          "rationale": "商品列表浏览需要视觉信息。",
+          "input_policy": "仅点可见入口和滑动，不打字。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "blocked",
+          "scope": "部分进度：访客推荐列表、批量两次上滑、返回列表；详情受阻",
+          "verified_components": [
+            "guest_feed",
+            "two_scrolls",
+            "return_feed"
+          ],
+          "unverified_components": [
+            "product_detail"
+          ],
+          "artifact": "benchmark-framework-20261104/individual-tests/145227-pdd_browse/result.json",
+          "note": "整体详情任务未完成，不把部分列表进度算作详情成功。"
+        }
+      ],
+      "preparation_status": "limited_guest_access",
+      "preparation_note": "当前无需补登录即可浏览列表并进入本次商品详情；返回详情链尚未通过。此前访客登录/服务器错误为11月4日状态，不代表当前仍受同一阻挡。"
+    },
+    {
+      "id": "weibo",
+      "name": "微博",
+      "aliases": [
+        "微博",
+        "weibo"
+      ],
+      "bundle": "com.sina.weibo.stage",
+      "availability": "verified",
+      "verified_scope": "机械臂已验证热搜榜→热词→话题→一篇公开正文。2026-11-06 HDC补测热搜话题实时列表→两篇不同作者正文，各正文滑动后分别返回同一结果列表成功，无需补登录。摄影频道和视频另行验证；不固定动态热搜词。",
+      "scenarios": [
+        {
+          "id": "text_feed",
+          "title": "图文与正文浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "进入已准备的推荐或摄影频道，上滑两次，打开正文查看，再返回。",
+          "requirements": "可访问目标频道",
+          "entry_checkpoint": "频道列表可见",
+          "exit_checkpoint": "返回频道列表",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回频道列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "video_feed",
+          "title": "视频推荐观看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "进入视频推荐，上滑切换三个视频，并分批确认内容变化。",
+          "requirements": "可浏览推荐视频",
+          "entry_checkpoint": "视频推荐可见",
+          "exit_checkpoint": "最后一个视频或返回推荐页",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "最后一个视频或返回推荐页"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "hot_topic_watch",
+          "title": "点选热榜话题并观看相关视频",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开当前可见的热门/热搜榜（可通过搜索图标进入，但不输入文字），点选一个话题，记录话题名称，打开相关可播放视频，确认画面或进度变化，再返回该话题结果。没有热榜或相关视频时报告受阻，不用普通推荐替代。",
+          "requirements": "当前版本提供可点热榜或热门话题，相关内容可播放；无需键盘输入",
+          "entry_checkpoint": "热榜标题和所选话题可见",
+          "exit_checkpoint": "返回所选话题结果",
+          "success_criteria": [
+            "热榜与选中话题有证据",
+            "相关视频已播放并观察到进度或主体画面变化",
+            "最终返回所选话题结果"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "source_ids": [
+            "spa_bench",
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务目标与检查点结构；热榜视觉候选入口待实机验证，不是原基准已验证的鸿蒙任务。",
+          "note": "只有搜索输入框或普通推荐时，不能声称完成热搜任务。",
+          "rationale": "按话题选择和观看视频需要前台视觉信息。",
+          "input_policy": "只点选可见热词，不默认打字；热榜是实时内容，不缓存为永久答案。"
+        },
+        {
+          "id": "hot_topic_read",
+          "title": "点选热搜并阅读相关正文",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "进入当前可见的微博热搜榜，点选一个可见词条，保存热搜来源，再进入该话题下一条相关微博的正文，确认正文与话题相关，停留正文页；不输入文字，不点赞、不评论、不转发。若没有热搜或正文入口则报告受阻。",
+          "requirements": "热搜与相关正文允许访客浏览，或测试账号已准备",
+          "entry_checkpoint": "微博热搜列表与所选词条可见",
+          "exit_checkpoint": "相关微博正文可见",
+          "success_criteria": [
+            "微博热搜及选中词条有画面证据",
+            "最终显示该话题相关微博正文"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "source_ids": [
+            "spa_bench",
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴检查点设计；本机热搜到正文链路于2026-11-04机械测试通过。",
+          "note": "正文任务与热搜视频任务分别验证；不写死动态热词。",
+          "rationale": "话题选择与阅读正文需要视觉信息。",
+          "input_policy": "点选可见热词和正文，不默认打字。",
+          "verification_scope": "机械臂覆盖热搜到一篇正文；11月6日HDC覆盖同话题两篇不同正文各滚动并返回。按tasks.json逐项选择证据方式。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "微博热搜点选与相关正文可见",
+          "artifact": "benchmark-framework-20261104/individual-tests/144832-weibo_hot/result.json",
+          "verifier": "separate_visual_model_review",
+          "tool_calls": 9,
+          "physical_calls": 8,
+          "acknowledged_gestures": 9,
+          "note": "包含一次两次点击的批次；动态热词不写死；未验证视频播放和返回。"
+        }
+      ]
+    },
+    {
+      "id": "douyin",
+      "name": "抖音",
+      "aliases": [
+        "抖音",
+        "douyin"
+      ],
+      "bundle": "com.ss.hm.ugc.aweme",
+      "availability": "verified",
+      "verified_scope": "机械臂已验证搜索页热榜→热词→相关视频内容。2026-11-06 HDC补测普通推荐流连续上滑三次，每次作者或主体画面变化，最终仍在推荐页；无需补登录。商城、热搜视频完整播放与返回另行验证。",
+      "scenarios": [
+        {
+          "id": "video_feed",
+          "title": "推荐视频观看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "进入推荐页，上滑切换三个视频，确认画面和内容变化。",
+          "requirements": "可播放推荐内容",
+          "entry_checkpoint": "推荐视频可见",
+          "exit_checkpoint": "停留最后一个视频",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "停留最后一个视频"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "11月6日HDC普通推荐连续切换三次，作者/主体画面逐次变化，最终推荐页。机械臂同链待复测。"
+        },
+        {
+          "id": "shop",
+          "title": "商城商品浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "进入商城，滑动商品列表三次，打开一件商品查看，再返回列表。",
+          "requirements": "商城入口可访问",
+          "entry_checkpoint": "商城主页可见",
+          "exit_checkpoint": "返回商品列表",
+          "source_ids": [
+            "spa_bench",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回商品列表"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "hot_topic_watch",
+          "title": "点选热榜话题并观看相关视频",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开当前可见的热门/热搜榜（可通过搜索图标进入，但不输入文字），点选一个话题，记录话题名称，打开相关可播放视频，确认画面或进度变化，再返回该话题结果。没有热榜或相关视频时报告受阻，不用普通推荐替代。",
+          "requirements": "当前版本提供可点热榜或热门话题，相关内容可播放；无需键盘输入",
+          "entry_checkpoint": "热榜标题和所选话题可见",
+          "exit_checkpoint": "返回所选话题结果",
+          "success_criteria": [
+            "热榜与选中话题有证据",
+            "相关视频已播放并观察到进度或主体画面变化",
+            "最终返回所选话题结果"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "partial_verified",
+          "source_ids": [
+            "spa_bench",
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务目标与检查点结构；热榜视觉候选入口待实机验证，不是原基准已验证的鸿蒙任务。",
+          "note": "只有搜索输入框或普通推荐时，不能声称完成热搜任务。",
+          "rationale": "按话题选择和观看视频需要前台视觉信息。",
+          "input_policy": "只点选可见热词，不默认打字；热榜是实时内容，不缓存为永久答案。",
+          "verification_scope": "已验证热榜点词及相关内容进入；本模板的播放推进和返回话题结果仍待验证。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "热榜词条点选与进入相关视频内容页，独立视觉复核通过两项条件",
+          "artifact": "benchmark-framework-20261104/individual-tests/144209-douyin_hot/result.json",
+          "verifier": "separate_visual_model_review",
+          "tool_calls": 13,
+          "physical_taps": 9,
+          "note": "本次热词是动态内容，不写为固定操作目标；尚未验证完整播放和返回。"
+        }
+      ]
+    },
+    {
+      "id": "amap",
+      "name": "高德地图",
+      "aliases": [
+        "高德地图",
+        "amap"
+      ],
+      "bundle": "com.amap.hmapp",
+      "availability": "verified",
+      "verified_scope": "机械臂已验证公共地点路线概览、明确模拟入口→短时模拟推进→退出路线概览。2026-11-06补测未取得固定60秒保持的新证据，持续导航任务仍候选；短模拟可复用。真实移动、到达和声音未验证。",
+      "scenarios": [
+        {
+          "id": "route_plan",
+          "title": "地图和路线查看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从附近分类、历史或预设收藏中点选一个公共地点，查看路线起终点、距离与交通方式，再返回地图；不启动导航，不输入地址。",
+          "requirements": "目的地已准备；定位与地图可用",
+          "entry_checkpoint": "目标地点或路线页可见",
+          "exit_checkpoint": "返回地图",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "partial_verified",
+          "success_criteria": [
+            "路线起终点与距离曾显示并有证据",
+            "最终返回地图，未启动导航"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "已验证公共地点点选与路线方案；本模板的返回地图尚待单独确认。"
+        },
+        {
+          "id": "voice_navigation",
+          "title": "以语音为主的导航",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "从已准备公共目的地或收藏点选路线，启动任务指定的导航并确认界面；手机固定不移动，不声称真实行进或到达。",
+          "requirements": "预设合法测试路线；定位和语音播报可用；需要实际移动或经验证的演示条件",
+          "entry_checkpoint": "路线导航已建立",
+          "exit_checkpoint": "出现需要查看路口/路线的阶段或结束导航",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "导航建立、路线选择和复杂路口查看应单列非低交互段。机械臂固定手机上单纯停留地图页不能证明正在获得有效导航。",
+          "rationale": "导航建立、路线选择和复杂路口查看应单列非低交互段。机械臂固定手机上单纯停留地图页不能证明正在获得有效导航。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍在该目的地导航界面，未出现结束或错误；语音及真实移动如无证据保持未知"
+          ],
+          "exit_task": "退出本次导航，确认回到地图或路线页。",
+          "exit_criteria": [
+            "本次导航已结束，地图或路线页可见"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "指定公共目的地与路线可辨认",
+            "实际导航界面已出现，区别于路线预览和模拟导航"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "simulation_navigation",
+          "title": "点选公共地点并模拟导航",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "从附近分类、历史或预设收藏点选公共地点并查看路线。寻找当前可见更多工具中的模拟导航或路线演示入口；先保存显示模拟导航文字的画面并update_progress，再点选入口。运行后保存演示推进画面并更新进度，记录本次为模拟导航。没有模拟入口则报告受阻，不伪造真实移动或到达。保持与退出由后续阶段处理。",
+          "requirements": "当前版本有可见模拟导航入口；地点可点选；用户接受模拟场景",
+          "entry_checkpoint": "明确的模拟导航已开始",
+          "exit_checkpoint": "已退出模拟导航",
+          "success_criteria": [
+            "已选择公共地点及路线",
+            "有点击前明确显示模拟导航或路线演示文字的入口画面证据",
+            "已进入模拟导航界面并有演示推进的前后画面"
+          ],
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍显示模拟导航或路线演示推进；不能据此声称用户真实行进"
+          ],
+          "exit_task": "退出本次模拟导航，保存返回地图或路线概览的画面并更新进度。",
+          "exit_criteria": [
+            "模拟导航已结束，地图或路线页可见"
+          ],
+          "support_status": "partial_verified",
+          "source_ids": [
+            "androidworld",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴地图任务与检查点；模拟入口与语音能力须在本机确认。",
+          "note": "低视觉依赖是声音导航任务设计预期；仅能观察界面时，实际声音保持未知。",
+          "rationale": "路线选择需要视觉；导航提示消费阶段可主要依赖声音。",
+          "input_policy": "点选附近、历史或收藏，不默认输入地址。",
+          "verification_scope": "短时模拟入口、推进、退出机械臂复测通过；固定保持时长未覆盖，11月6日补测未取得60秒保持证据。"
+        },
+        {
+          "id": "short_simulation",
+          "title": "短时模拟导航并退出",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从可见公共地点或预设目的地进入路线方案，找到当前更多工具中的模拟导航入口。先保存显示模拟导航文字的画面并update_progress，再点选启动；保存两次模拟界面位置或路线提示推进的画面，最后退出并保存路线概览。没有明确模拟入口则报告受阻，不启动真实导航或输入地点。",
+          "requirements": "当前路线方式提供明确模拟导航入口；地点可点选；无需真实移动",
+          "entry_checkpoint": "明确显示模拟导航入口",
+          "exit_checkpoint": "模拟演示后退出回路线概览",
+          "success_criteria": [
+            "有明确模拟导航入口及启动后的画面证据，不能把普通导航当模拟",
+            "模拟界面有路线提示或位置推进的前后证据",
+            "最终退出模拟，回到路线概览或地图"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "verification_scope": "本机短时模拟入口、可见推进和退出路径已复测；不涵盖固定时长或声音。",
+          "source_ids": [
+            "androidworld",
+            "mobile_bench"
+          ],
+          "benchmark_relation": "借鉴地图任务的检查点；本机短时模拟分支已有机械与视觉证据。",
+          "note": "此项要求看图确认模拟状态，属于视觉验证场景；不能将界面推进当真实行进或已听到语音。",
+          "rationale": "当前任务包括路线与状态的可见检查；持续听导航是另一个需要音频证据的场景。",
+          "input_policy": "点选可见公共地点和模拟入口，不打字，不固定地点名或坐标。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "scope": "可见公共目的地点选及最终路线方案；携带上次受阻记忆恢复",
+          "artifact": "benchmark-framework-20261104/individual-tests/144707-amap_route/result.json",
+          "prior_attempt": "benchmark-framework-20261104/individual-tests/144501-amap_route",
+          "verifier": "separate_visual_model_review",
+          "tool_calls": 4,
+          "physical_taps": 3,
+          "note": "未点击开始导航；实际地点由当前地图选择，不固化名称。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "verification_incomplete",
+          "scope": "模拟入口及退出在补充图像审阅中可见，但入口帧未进入自动验收证据，整体unknown",
+          "artifact": "benchmark-framework-20261104/individual-tests/152652-amap_simulation/result.json",
+          "supplemental_image_review": "agent_image_review",
+          "observed_frames": {
+            "entry": "011-tap-0.jpg",
+            "simulation": [
+              "012-tap-0.jpg",
+              "013-peek-0.jpg"
+            ],
+            "exit": "014-tap-0.jpg"
+          },
+          "note": "不因补充审阅而宣称独立自动验收已通过；需保存模拟入口关键帧后重测。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "明确模拟导航入口、短时模拟启动/界面推进与退出路线概览",
+          "artifact": "benchmark-framework-20261104/individual-tests/153406-amap_simulation/result.json",
+          "verifier": "separate_visual_model_review",
+          "tool_calls": 10,
+          "acknowledged_gestures": 7,
+          "verified_components": [
+            "explicit_simulation_entry",
+            "simulation_visual_progress",
+            "exit_to_route_overview"
+          ],
+          "note": "两项独立视觉条件通过；不覆盖固定保持时长、真实移动/到达或实际声音，不固化地点。"
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "name": "相机",
+      "aliases": [
+        "相机",
+        "camera"
+      ],
+      "bundle": "com.huawei.hmos.camera",
+      "availability": "verified",
+      "verified_scope": "2026-11-04 两帧复测已验证默认后置短时录像计时推进与手动停止回待机。固定时长保持、前置、实际音频、拍照和保存文件核对尚未覆盖。",
+      "scenarios": [
+        {
+          "id": "compose",
+          "title": "取景与构图",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "打开相机，切换指定模式，调整取景并拍摄一张测试照片，再查看结果。",
+          "requirements": "允许拍摄的测试场景；相机权限已准备",
+          "entry_checkpoint": "取景器可见",
+          "exit_checkpoint": "测试照片可见",
+          "source_ids": [
+            "androidworld",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "测试照片可见"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "fixed_recording",
+          "title": "固定机位持续录像",
+          "visual_dependence": "depends",
+          "label_basis": "task_design_inference",
+          "task": "对着已布置测试物体开始固定机位录像；先保存一张可读录制计时帧并记录进度，短暂等待后peek取得第二张更大计时的录制中画面，再保存进度。拿到两次录制计时证据后结束进入阶段，保持与停止由后续阶段调度。",
+          "requirements": "稳定测试机位与素材；剩余存储空间",
+          "entry_checkpoint": "录像已开始且计时推进",
+          "exit_checkpoint": "停止并保存",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "无需监看、仅等待录像完成时可预期低视觉依赖；边录边构图或监看主体时属于非低交互。",
+          "rationale": "无需监看、仅等待录像完成时可预期低视觉依赖；边录边构图或监看主体时属于非低交互。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍显示录像状态且计时比上次检查增加"
+          ],
+          "exit_task": "停止本次录像，确认计时停止并出现保存后的缩略图或预览。",
+          "exit_criteria": [
+            "录制已停止",
+            "保存后的缩略图或预览可见"
+          ],
+          "support_status": "partial_verified",
+          "success_criteria": [
+            "有两张仍在录制中的可读计时画面，第二张计时大于第一张；不能用停止后的待机画面代替第二张"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "两帧计时推进与停止待机已验证；本模板固定保持时长与保存后核对未覆盖。"
+        },
+        {
+          "id": "short_recording",
+          "title": "后置短时录像与停止",
+          "visual_dependence": "depends",
+          "label_basis": "task_design_inference",
+          "task": "用默认后置相机对着已布置测试物体开始短时录像，保存第一张可读计时帧并update_progress；短暂等待后peek，保存第二张更大计时帧并update_progress，然后手动停止，确认回到录像待机。不切换前置，不修改音频设置。",
+          "requirements": "已布置测试物体，相机录像可用；不要求精确固定时长",
+          "entry_checkpoint": "默认后置相机录像已开始",
+          "exit_checkpoint": "两帧推进证据已保留且最终回到录像待机",
+          "success_criteria": [
+            "有两张录制中的可读计时画面，第二次计时大于第一次",
+            "最终停止录像并回到录像待机界面"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "verification_scope": "仅默认后置短时计时推进与手动停止通过独立视觉复核。",
+          "source_ids": [
+            "androidworld",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴相机任务与检查点；本机短时录像分支已验证，非完整相机能力声明。",
+          "note": "取景和验收需要视觉；固定机位实际保持阶段的视觉需求由任务目的决定，不从少点击推断。",
+          "rationale": "按录制目的和具体阶段判断，不把相机App整体固定归类。",
+          "input_policy": "只用可见模式和录制按钮，不输入文字。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "verification_incomplete",
+          "scope": "停止回待机条件通过；仅一张录制计时帧不足以确认计时推进",
+          "artifact": "benchmark-framework-20261104/individual-tests/151901-camera_record/result.json",
+          "verified_components": [
+            "stopped_to_standby"
+          ],
+          "unverified_components": [
+            "recording_timer_advances"
+          ],
+          "note": "没有第二张更大计时的录制中画面，不能判持续录像成功。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "默认后置相机短时录像两帧计时推进与手动停止待机",
+          "artifact": "benchmark-framework-20261104/individual-tests/152949-camera_record/result.json",
+          "verifier": "separate_visual_model_review",
+          "verified_components": [
+            "recording_timer_advances",
+            "stopped_to_standby"
+          ],
+          "note": "不覆盖固定时长保持、前置、音频、拍照及保存文件核对；首次证据不足记录保留。"
+        }
+      ]
+    },
+    {
+      "id": "honor-of-kings",
+      "name": "王者荣耀",
+      "aliases": [
+        "王者荣耀",
+        "honor-of-kings"
+      ],
+      "bundle": null,
+      "availability": "planned",
+      "verified_scope": "尚未确认当前手机安装与兼容性；保留任务规划位置。",
+      "scenarios": [
+        {
+          "id": "spectate",
+          "title": "固定视角观战",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "进入已准备的指定对局观战，选择指定视角，确认游戏时钟或战场画面推进。",
+          "requirements": "应用与账号已准备；固定对局可重复访问；视角已指定",
+          "entry_checkpoint": "目标对局和视角已进入",
+          "exit_checkpoint": "退出观战",
+          "source_ids": [
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "观看比赛依赖持续变化的战局，即使长期不触控也不是低视觉依赖。",
+          "rationale": "观看比赛依赖持续变化的战局，即使长期不触控也不是低视觉依赖。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍在指定观战对局，已结束时如实记录"
+          ],
+          "exit_task": "退出本次观战，确认回到观战列表或大厅。",
+          "exit_criteria": [
+            "已退出观战，列表或大厅可见"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "已进入指定对局与视角",
+            "游戏时钟或战场在观察之间推进"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "unattended_spectate",
+          "title": "仅运行观战画面、不消费画面",
+          "visual_dependence": "depends",
+          "label_basis": "task_design_inference",
+          "task": "进入已准备的指定观战状态并确认开始；本段任务目的仅让对局运行，不要求消费画面。",
+          "requirements": "实验明确只要求运行该状态；不能把真正观看比赛混入此段",
+          "entry_checkpoint": "观战已运行",
+          "exit_checkpoint": "下一项退出",
+          "source_ids": [
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "若用户已完全离开且不再获得任务价值，则属于离开/未知，不应硬归低交互。",
+          "rationale": "若用户已完全离开且不再获得任务价值，则属于离开/未知，不应硬归低交互。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍在指定对局或出现明确结束状态；不据此推断用户注意力"
+          ],
+          "exit_task": "退出本次观战，确认回到列表或大厅。",
+          "exit_criteria": [
+            "已退出观战"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "指定观战对局已进入"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "deferred_user_no_login",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [],
+      "official_availability": {
+        "status": "current_harmonyos_compatibility_unconfirmed",
+        "url": "https://pvp.qq.com/",
+        "checked_at": "2026-11-04"
+      },
+      "installation_note": "用户于2026-11-04明确暂不登录安装账号，本轮仅验证已安装应用，安装暂缓；不据此判定应用不兼容。"
+    },
+    {
+      "id": "arknights",
+      "name": "明日方舟",
+      "aliases": [
+        "明日方舟",
+        "arknights"
+      ],
+      "bundle": null,
+      "availability": "planned",
+      "verified_scope": "尚未确认当前手机安装与兼容性；保留任务规划位置。",
+      "scenarios": [
+        {
+          "id": "manual_battle",
+          "title": "关卡决策与手动操作",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "在已准备的测试关卡查看战场并完成指定部署，结束后返回。",
+          "requirements": "应用账号和关卡已准备；只使用明确授权的资源",
+          "entry_checkpoint": "测试关卡可见",
+          "exit_checkpoint": "关卡结果或返回",
+          "source_ids": [
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "关卡结果或返回"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "auto_battle",
+          "title": "代理作战、等待结算",
+          "visual_dependence": "depends",
+          "label_basis": "task_design_inference",
+          "task": "点选已准备且代理作战已解锁的测试关卡，启动一轮代理，确认进入战斗；不重复开始。",
+          "requirements": "已解锁并验证的代理作战；资源消耗已明确允许",
+          "entry_checkpoint": "自动作战已开始",
+          "exit_checkpoint": "结算出现后重新转入查看和决策阶段",
+          "source_ids": [
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "只有用户等待自动结果而不需要持续观察战斗的阶段才预期低视觉依赖；主动观看战斗属于非低交互。",
+          "rationale": "只有用户等待自动结果而不需要持续观察战斗的阶段才预期低视觉依赖；主动观看战斗属于非低交互。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍为本轮战斗或已出现明确结算；无法识别时标未知"
+          ],
+          "exit_task": "检查本轮结算并记录成功、失败或仍在战斗；仅在已结算时返回关卡页，不开始下一轮。",
+          "exit_criteria": [
+            "本轮结算结果可见且已返回关卡页；尚未结束则报告受阻"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "指定关卡已进入代理作战，战斗状态可见"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "deferred_user_no_login",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [],
+      "official_availability": {
+        "status": "current_harmonyos_compatibility_unconfirmed",
+        "url": "https://ak.hypergryph.com/",
+        "checked_at": "2026-11-04"
+      },
+      "installation_note": "用户于2026-11-04明确暂不登录安装账号，本轮仅验证已安装应用，安装暂缓；不据此判定应用不兼容。"
+    },
+    {
+      "id": "fanqie-audio",
+      "name": "番茄畅听（听书）",
+      "aliases": [
+        "番茄畅听",
+        "番茄听书",
+        "fanqie-audio"
+      ],
+      "bundle": "com.xs.fm.next",
+      "availability": "installed",
+      "verified_scope": "2026-11-06 HDC已完成推荐书目→简介目录→选章节→同章超过60秒播放→暂停→返回简介目录，无需补登录。该完整链按HDC验证，机械臂同链待复测；书名和章节按当前内容选择。",
+      "scenarios": [
+        {
+          "id": "choose_chapter",
+          "title": "书目与章节选择",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "点选已准备书目，查看目录并选择可播放章节，确认章节页；不输入书名。",
+          "requirements": "已安装目标听书应用；书目可免费或授权播放",
+          "entry_checkpoint": "书目或章节页可见",
+          "exit_checkpoint": "目标章节已选中",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "目标书目和所选章节可见"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "11月6日HDC简介、目录、选章、暂停返回通过；选章会启动播放。tasks.json提供收尾暂停的独立视觉任务，其他比较书目变体未扩张为通过。"
+        },
+        {
+          "id": "listen",
+          "title": "连续听书",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "从书架、最近收听或推荐点选已准备章节，开始播放并确认书名、章节与进度。 若本项设置保持时长，开始前确认内容剩余时长足够并预留观察/验证耗时；指定内容不足时记录受阻，不擅自替换。",
+          "requirements": "有效音频内容；无需看文字的听书目标；内容剩余时长须覆盖实际保持时长并留出模型观察和验证余量，不使用固定十分钟门槛",
+          "entry_checkpoint": "章节已播放",
+          "exit_checkpoint": "暂停、结束或开始新的视觉选择阶段",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "当前应用为番茄畅听com.xs.fm.next，与番茄小说和喜马拉雅分开核对。持续阶段与暂停返回的HDC证据见同目录tasks.json。",
+          "rationale": "番茄小说与番茄听书不是同一应用；安装与播放能力需要分别确认。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍为同一书目，进度相对前次已确认进度增加；广告或静止页面不能算持续播放",
+            "尚未提前播完、进入重播/推荐层或跳到不符合任务的新内容；发生时记录实际结束，未经任务允许不重播或换内容补时"
+          ],
+          "exit_task": "暂停当前章节，确认播放器为暂停状态。 先确认暂停再按任务离开，不能仅按Home就假定后台停止；已提前结束则如实报告，不点击重播。",
+          "exit_criteria": [
+            "当前章节已暂停"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "书名与章节可见",
+            "播放进度在观察之间推进"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "11月6日HDC同章00:03→00:49→01:22，01:32暂停后返回简介目录；完整60秒种子标HDC验证，机械臂待复测。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-06",
+          "scope": "官方应用市场安装、包名com.xs.fm.next及首次启动首页确认。",
+          "artifact": "app-preparation-20261106/packages-after-first.txt",
+          "actions_artifact": "app-preparation-20261106/setup-actions.jsonl"
+        },
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-06",
+          "scope": "首次设置、访客听书播放器计时从00:00推进到01:44/07:31，显示暂停控件，检查后已暂停。",
+          "artifact": "app-preparation-20261106/fanqie-player/layout.json",
+          "validation_artifact": "app-preparation-20261106/fanqie-player-check/layout.json",
+          "note": "实例书目是本次准备证据，不作为后续固定内容。"
+        }
+      ],
+      "official_availability": {
+        "status": "product_exists_device_compatibility_unconfirmed",
+        "url": "https://m.changdunovel.com/",
+        "checked_at": "2026-11-04"
+      },
+      "installation_note": "2026-11-06已从官方应用市场安装并完成首次启动和播放准备。",
+      "installation_checked_at": "2026-11-06",
+      "preparation_status": "ready",
+      "preparation_note": "HDC已确认可选书、进入章节、同章播放超过60秒、暂停并返回简介目录；当前无需补登录，机械臂同链另行复测。"
+    },
+    {
+      "id": "mooc",
+      "name": "中国大学MOOC",
+      "aliases": [
+        "中国大学MOOC",
+        "MOOC",
+        "慕课",
+        "mooc"
+      ],
+      "bundle": null,
+      "availability": "planned",
+      "verified_scope": "尚未确认当前手机安装与兼容性；保留任务规划位置。",
+      "scenarios": [
+        {
+          "id": "watch_lesson",
+          "title": "课件或演示观看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从我的学习或预设课程点选含课件/演示的章节，播放并确认课程名与画面推进。 若本项设置保持时长，开始前确认内容剩余时长足够并预留观察/验证耗时；指定内容不足时记录受阻，不擅自替换。",
+          "requirements": "可访问的测试课程；内容剩余时长须覆盖实际保持时长并留出模型观察和验证余量，不使用固定十分钟门槛",
+          "entry_checkpoint": "课程播放页可见",
+          "exit_checkpoint": "片段结束或返回课程页",
+          "source_ids": [
+            "androidcontrol",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "持续时长包含任务所需保持阶段；内容提前结束不能伪装成全程成功，重播或换内容需任务明确允许。",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍在该课程，播放进度相对前次增加；加载或未知状态如实记录",
+            "尚未提前播完、进入重播/推荐层或跳到不符合任务的新内容；发生时记录实际结束，未经任务允许不重播或换内容补时"
+          ],
+          "exit_task": "暂停本次课程并返回章节目录。 先确认暂停再按任务离开，不能仅按Home就假定后台停止；已提前结束则如实报告，不点击重播。",
+          "exit_criteria": [
+            "课程已暂停并回到章节目录"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "指定课程和章节已打开",
+            "播放进度或教学画面推进"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "listen_lesson",
+          "title": "以讲解声音为主的课程",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "从已准备课程点选无需看课件的纯口述片段并播放，确认课程名与进度。 若本项设置保持时长，开始前确认内容剩余时长足够并预留观察/验证耗时；指定内容不足时记录受阻，不擅自替换。",
+          "requirements": "内容无需看公式、课件或演示即可理解；音频播放能力已验证；内容剩余时长须覆盖实际保持时长并留出模型观察和验证余量，不使用固定十分钟门槛",
+          "entry_checkpoint": "讲解音频已播放",
+          "exit_checkpoint": "需要查看课件时转入高视觉依赖阶段",
+          "source_ids": [
+            "androidcontrol"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "网课不能整体归低交互，课件需求决定具体阶段。 持续时长包含任务所需保持阶段；内容提前结束不能伪装成全程成功，重播或换内容需任务明确允许。",
+          "rationale": "网课不能整体归低交互，课件需求决定具体阶段。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍为该课程，进度相对前次增加；实际声音如无证据保持未知",
+            "尚未提前播完、进入重播/推荐层或跳到不符合任务的新内容；发生时记录实际结束，未经任务允许不重播或换内容补时"
+          ],
+          "exit_task": "暂停当前课程并确认暂停。 先确认暂停再按任务离开，不能仅按Home就假定后台停止；已提前结束则如实报告，不点击重播。",
+          "exit_criteria": [
+            "当前课程已暂停"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "指定纯口述章节已播放且进度可读"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "deferred_user_no_login",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [],
+      "official_availability": {
+        "status": "current_harmonyos_compatibility_unconfirmed",
+        "url": "https://www.icourse163.org/",
+        "checked_at": "2026-11-04"
+      },
+      "installation_note": "用户于2026-11-04明确暂不登录安装账号，本轮仅验证已安装应用，安装暂缓；不据此判定应用不兼容。"
+    },
+    {
+      "id": "tencent-meeting",
+      "name": "腾讯会议",
+      "aliases": [
+        "腾讯会议",
+        "tencent-meeting"
+      ],
+      "bundle": null,
+      "availability": "planned",
+      "verified_scope": "尚未确认当前手机安装与兼容性；保留任务规划位置。",
+      "scenarios": [
+        {
+          "id": "watch_share",
+          "title": "会议共享画面观看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从历史会议、日程或已打开邀请卡片进入授权测试会议，确认共享内容出现；不手输会议号。",
+          "requirements": "测试会议已建立；入会身份与权限已准备",
+          "entry_checkpoint": "共享内容可见",
+          "exit_checkpoint": "离开会议",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍在该测试会议且共享内容可见；结束或断线时如实记录"
+          ],
+          "exit_task": "离开本次测试会议并确认主页；不结束他人的整个会议。",
+          "exit_criteria": [
+            "已离开测试会议"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "已进入授权测试会议",
+            "共享内容已显示"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "audio_meeting",
+          "title": "只需听说的会议阶段",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "从历史会议、日程或已打开邀请卡片加入授权音频测试会议，确认入会；不手输会议号。",
+          "requirements": "受控测试会议；无需查看共享内容或参与者画面的阶段",
+          "entry_checkpoint": "音频会议已建立",
+          "exit_checkpoint": "出现共享内容查看要求或离会",
+          "source_ids": [
+            "spa_bench"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "仅有会议前台包名或长时间无触控不能确定实际处于音频消费阶段。",
+          "rationale": "仅有会议前台包名或长时间无触控不能确定实际处于音频消费阶段。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍显示已入会状态，未断线或退出；实际声音不凭画面猜测"
+          ],
+          "exit_task": "离开本次测试会议并确认。",
+          "exit_criteria": [
+            "已离开测试会议"
+          ],
+          "support_status": "provisional",
+          "success_criteria": [
+            "明确的已入会状态可见"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "deferred_user_no_login",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-04",
+          "scope": "官方商店条目和安装入口可见；被华为账号登录阻挡",
+          "note": "准备阶段证据，不是机械臂benchmark能力验证。"
+        }
+      ],
+      "installation_note": "用户于2026-11-04明确暂不登录安装账号，本轮仅验证已安装应用，安装暂缓；不据此判定应用不兼容。",
+      "official_availability": {
+        "status": "harmonyos_listed",
+        "url": "https://meeting.tencent.com/download/index.html?tab=2",
+        "checked_at": "2026-11-04"
+      }
+    },
+    {
+      "id": "browser",
+      "name": "华为浏览器",
+      "aliases": [
+        "华为浏览器",
+        "浏览器"
+      ],
+      "bundle": "com.huawei.hmos.browser",
+      "availability": "verified",
+      "verified_scope": "2026-11-04 机械臂验证首页公开推荐文章→正文可见并上滑一次→返回首页推荐列表，独立视觉复核通过；书签/历史、指定网址与额外链接跳转未验证。",
+      "scenarios": [
+        {
+          "id": "read_article",
+          "title": "网页阅读",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从已准备书签、历史或首页可见测试链接打开网页，浏览两屏，点一个允许链接后返回起始页面；不输入网址。",
+          "requirements": "测试网址或页面已准备",
+          "entry_checkpoint": "网页可见",
+          "exit_checkpoint": "返回起始页面",
+          "source_ids": [
+            "androidworld",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "目标网页内容曾显示并有证据",
+            "最终返回起始网页"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "recommended_article",
+          "title": "公开推荐文章阅读并返回",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从华为浏览器首页点选一篇可公开阅读的推荐文章，确认正文并上滑一次，再返回首页或原推荐列表；不输入网址，不登录，不下载或分享。没有公开正文时报告受阻。",
+          "requirements": "首页提供可公开访问的推荐文章，不要求指定网址",
+          "entry_checkpoint": "公开推荐列表可见",
+          "exit_checkpoint": "阅读正文后返回首页或原推荐列表",
+          "success_criteria": [
+            "公开文章正文曾出现并有画面证据",
+            "最终回到浏览器首页或原推荐列表"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "verification_scope": "仅首页公开推荐文章、正文滑动和返回路径通过本机验证。",
+          "source_ids": [
+            "androidworld",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴网页阅读任务与检查点；本机公开推荐路径已验证，不代表支持基准的所有浏览器任务。",
+          "note": "当前推荐标题为动态素材，不写死标题。",
+          "rationale": "文章阅读依赖前台文字。",
+          "input_policy": "点公开推荐，不默认输入网址或搜索词。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "首页公开推荐文章→正文可见并上滑一次→返回首页推荐列表",
+          "artifact": "benchmark-framework-20261104/individual-tests/152023-browser_read/result.json",
+          "summary_artifact": "benchmark-framework-20261104/remaining-apps.json",
+          "verifier": "separate_visual_model_review",
+          "note": "书签/历史、指定网址与额外链接跳转未验证；无打字或账号认证，不固化当时内容标题。"
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "name": "图库",
+      "aliases": [
+        "图库",
+        "图库"
+      ],
+      "bundle": "com.huawei.hmos.photos",
+      "availability": "installed",
+      "verified_scope": "2026-11-04 已有视频查看、进度推进及返回列表画面，返回条件通过；跨项素材归属自动验收unknown，整体任务未通过。完整测试素材流程仍需明确来源。",
+      "scenarios": [
+        {
+          "id": "browse_photos",
+          "title": "测试照片浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从已准备测试相册点开并查看三张不同照片，再返回相册；没有已验证缩放方式时不安排缩放。",
+          "requirements": "预先明确测试相册/素材的可见名称与来源；仅含测试素材，不浏览未指定私人媒体",
+          "entry_checkpoint": "测试相册可见",
+          "exit_checkpoint": "返回相册",
+          "source_ids": [
+            "androidworld",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "若素材由前项生成，归属需关联前项证据；当前自动验收不具备跨项图片关联时应保持未知。",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "三张不同测试照片曾显示并有证据",
+            "最终返回测试相册"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "identified_test_clip",
+          "title": "明确指定测试视频的查看与返回",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "仅打开任务已明确指定、来源已确认的测试视频，按可见名称或拍摄时间核对素材，保存识别画面，观察两次播放进度，再返回列表。未提供明确测试素材标识或来源时报告准备不足，不选择其他私人媒体；若要求证明本轮拍摄，需关联前项证据，缺少该链时标未知。",
+          "requirements": "用户或准备阶段已确认测试素材的名称/时间与来源；跨项拍摄归属不能仅靠当前画面自证",
+          "entry_checkpoint": "已指定素材的可见标识可核对",
+          "exit_checkpoint": "查看后返回列表",
+          "success_criteria": [
+            "所打开素材的可见名称或时间与任务明确给出的测试标识一致",
+            "有两次播放进度推进的画面",
+            "最终返回图库列表"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "verification_scope": "基础查看/播放与返回有轨迹，跨项来源验证未通过；当前模板完整流程未标已验证。",
+          "source_ids": [
+            "androidworld",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴测试素材与检查点组织；本机跨项素材证明仍有证据边界。",
+          "note": "来源确认是准备条件；本模板不能证明前项拍摄与当前素材的自动归属链。",
+          "rationale": "素材识别与观看视频依赖前台视觉信息。",
+          "input_policy": "点选明确测试素材，不打字，不浏览未指定私人媒体。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "verification_incomplete",
+          "scope": "基础视频查看/播放推进有画面，返回列表条件通过；本轮拍摄素材归属未自动验证",
+          "artifact": "benchmark-framework-20261104/individual-tests/153114-photos_test_clip/result.json",
+          "verified_components": [
+            "return_list"
+          ],
+          "observed_components": [
+            "video_open",
+            "playback_progress"
+          ],
+          "unverified_components": [
+            "cross_item_test_asset_provenance"
+          ],
+          "note": "独立验收仅有本项画面；不能用共享历史文字或时间接近自证素材归属，整体不标通过。"
+        }
+      ],
+      "preparation_status": "test_asset_provenance_required",
+      "preparation_note": "测试素材需明确可见名称/时间及来源。当前验收未自动关联前项拍摄图片，不能仅凭本项画面或共享文字证明素材本轮拍摄。"
+    },
+    {
+      "id": "music",
+      "name": "华为音乐",
+      "aliases": [
+        "华为音乐",
+        "音乐"
+      ],
+      "bundle": "com.huawei.hmsapp.music",
+      "availability": "verified",
+      "verified_scope": "推荐曲目点选、播放器进度和暂停分别已有机械臂/HDC证据。2026-11-06推荐曲出现会员提示，无触控期间自动换曲；任意推荐无法保证同曲60～75秒。完整同曲保持仍候选，须先准备已确认可完整播放素材。",
+      "scenarios": [
+        {
+          "id": "play_music",
+          "title": "持续听音乐",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "task": "从本地、最近播放或预设歌单点选测试音乐，开始播放并确认曲名及进度。 若本项设置保持时长，开始前确认内容剩余时长足够并预留观察/验证耗时；指定内容不足时记录受阻，不擅自替换。",
+          "requirements": "授权音频或本地测试音频；内容剩余时长须覆盖实际保持时长并留出模型观察和验证余量，不使用固定十分钟门槛",
+          "entry_checkpoint": "音乐播放已建立",
+          "exit_checkpoint": "暂停或进入歌词/歌单查看阶段",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "持续时长包含任务所需保持阶段；内容提前结束不能伪装成全程成功，重播或换内容需任务明确允许。",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 20,
+          "hold_criteria": [
+            "仍为测试曲目，进度比前次增加，未到试听结束或错误页",
+            "尚未提前播完、进入重播/推荐层或跳到不符合任务的新内容；发生时记录实际结束，未经任务允许不重播或换内容补时"
+          ],
+          "exit_task": "暂停当前测试音乐，确认暂停状态。 先确认暂停再按任务离开，不能仅按Home就假定后台停止；已提前结束则如实报告，不点击重播。",
+          "exit_criteria": [
+            "当前曲目已暂停"
+          ],
+          "support_status": "partial_verified",
+          "success_criteria": [
+            "测试曲目标题可见",
+            "播放进度在观察之间推进"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "点选、进度和暂停分别有证据；11月6日推荐曲出现会员提示且无触控时换曲，固定同曲保持未通过。"
+        },
+        {
+          "id": "browse_playlist",
+          "title": "歌单或歌词查看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "查看预设歌单或歌词页面，再返回播放页。",
+          "requirements": "歌单已准备",
+          "entry_checkpoint": "列表或歌词可见",
+          "exit_checkpoint": "返回播放页",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "返回播放页"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "免费曲目点选、播放器曲目信息与计时推进",
+          "artifact": "benchmark-framework-20261104/individual-tests/150534-music_play/result.json",
+          "tool_calls": 13,
+          "acknowledged_gestures": 10,
+          "context_compactions": 1,
+          "note": "仅可见播放证据，无实际声音证据；不覆盖暂停和完整保持阶段，不固化曲名。"
+        },
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "最终播放器显示三角播放按钮，当前曲目处于暂停状态",
+          "artifact": "benchmark-framework-20261104/individual-tests/150940-music_pause/result.json",
+          "unresolved": [
+            "track_changed_cause_unknown",
+            "same_track_continuity_unverified"
+          ],
+          "note": "途中曲目变化，模型称自动切换，但未独立证明原因；只验证最终暂停，不证明原曲保持不变或没有误触。"
+        }
+      ]
+    },
+    {
+      "id": "books",
+      "name": "华为阅读",
+      "aliases": [
+        "华为阅读",
+        "阅读"
+      ],
+      "bundle": "com.huawei.hmsapp.books",
+      "availability": "verified",
+      "verified_scope": "2026-11-04 机械臂验证点选书籍简介→进入免费正文，最终停留章节正文，独立视觉复核通过；连续三页翻阅、返回书架及听书未验证。",
+      "scenarios": [
+        {
+          "id": "read_pages",
+          "title": "文字阅读",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "点选书架或最近阅读的测试书，翻看三页不同内容，再返回书架；不输入书名。",
+          "requirements": "可访问的测试书籍",
+          "entry_checkpoint": "正文可见",
+          "exit_checkpoint": "返回书架",
+          "source_ids": [
+            "androidcontrol",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "",
+          "rationale": "标签表示本场景的设计预期，不是已测得的注意力状态。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "success_criteria": [
+            "三页不同正文曾显示并有证据",
+            "最终回到书架"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。"
+        },
+        {
+          "id": "free_preview",
+          "title": "书籍简介与免费正文预览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "在华为阅读中点选可见的免费或可免费试读书目，查看书籍简介，再进入免费正文，记录实际书名与章节，停留正文页；不输入书名、不登录、不购买、不订阅或加入书架。",
+          "requirements": "有可见免费书目或试读入口，正文无需付费或认证",
+          "entry_checkpoint": "书名和简介可见",
+          "exit_checkpoint": "该书的免费正文可见",
+          "success_criteria": [
+            "有书名和简介的画面证据",
+            "最终显示该书免费章节正文"
+          ],
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "verification_scope": "仅书目简介到免费正文路径；三页翻阅和返回书架另行验证。",
+          "source_ids": [
+            "androidcontrol",
+            "pcmark_android"
+          ],
+          "benchmark_relation": "借鉴文本阅读任务类别；本机免费预览路径获得机械与视觉证据。",
+          "note": "不能将个别书目免费扩张为所有内容免费；不固化本轮书名。",
+          "rationale": "阅读简介与正文需要视觉信息。",
+          "input_policy": "点选当前可见免费内容，不默认输入书名。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "点选书籍简介→进入免费正文，最终停留章节正文",
+          "artifact": "benchmark-framework-20261104/individual-tests/152205-books_preview/result.json",
+          "summary_artifact": "benchmark-framework-20261104/remaining-apps.json",
+          "verifier": "separate_visual_model_review",
+          "note": "连续三页翻阅、返回书架及听书未验证；无打字或账号认证，不固化当时内容标题。"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "系统设置",
+      "aliases": [
+        "系统设置",
+        "设置"
+      ],
+      "bundle": "com.huawei.hmos.settings",
+      "availability": "verified",
+      "verified_scope": "2026-11-04 机械臂只读查看关于本机中的HarmonyOS版本，再返回设置主列表，独立视觉复核通过；全程未改设置。其他设置页与配置修改未验证。",
+      "scenarios": [
+        {
+          "id": "inspect_state",
+          "title": "系统状态查看",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "task": "从设置列表点开关于本机，查看可读系统信息，再返回设置首页；不使用搜索输入，不改设置。",
+          "requirements": "指定只读信息页面",
+          "entry_checkpoint": "设置页可见",
+          "exit_checkpoint": "返回设置首页",
+          "source_ids": [
+            "androidworld"
+          ],
+          "benchmark_relation": "借鉴任务结构或类别；不是声称原基准含有此应用的同名任务或此视觉依赖标签。",
+          "note": "页面无操作停留不自动归为低交互。",
+          "rationale": "页面无操作停留不自动归为低交互。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 20,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "basic_verified",
+          "success_criteria": [
+            "关于本机页面曾显示并有证据",
+            "最终回到设置首页"
+          ],
+          "input_policy": "选择可见入口或已准备素材；找不到入口时报告受阻，不默认输入文字。",
+          "verification_scope": "关于本机/系统版本只读查看与返回设置首页已验证。"
+        }
+      ],
+      "installation_status": "installed_snapshot",
+      "skill_scope": "初步视觉操作指南；仅已列出的实机证据覆盖对应流程，其余候选入口需现场确认。",
+      "verification_evidence": [
+        {
+          "type": "mechanical_trial",
+          "date": "2026-11-04",
+          "outcome": "completed",
+          "scope": "关于本机/HarmonyOS版本只读查看并返回主列表",
+          "artifact": "benchmark-framework-20261104/individual-tests/152414-settings_inspect/result.json",
+          "verifier": "separate_visual_model_review",
+          "note": "未修改设置，不扩张为所有设置页或配置修改能力。"
+        }
+      ]
+    },
+    {
+      "id": "ximalaya",
+      "name": "喜马拉雅",
+      "aliases": [
+        "喜马拉雅",
+        "ximalaya"
+      ],
+      "bundle": "com.ximalaya.ting.xmharmony",
+      "availability": "installed",
+      "verified_scope": "2026-11-06 机械臂已完成口述单集进入、60秒配置保持检查、暂停及返回节目列表，三个阶段均独立视觉验收通过；进度00:00→00:06、01:03→01:20，最终01:49暂停。此前HDC也确认首页节目可直接播放；不固定本轮单集。",
+      "installation_status": "installed_snapshot",
+      "installation_checked_at": "2026-11-06",
+      "preparation_status": "ready",
+      "preparation_note": "当前可访问口述单集；机械臂已完成60秒配置保持及暂停返回。每项开始重新确认App与内容身份。",
+      "skill_scope": "初步可见界面操作指南；按当前页面完成节目选择、收听和暂停，不固定坐标。",
+      "verification_evidence": [
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-06",
+          "scope": "从手机官方应用市场安装，并在HDC包名列表确认；播放与机械臂流程另行验证。",
+          "artifact": "app-preparation-20261106/packages-after-first.txt",
+          "actions_artifact": "app-preparation-20261106/setup-actions.jsonl"
+        },
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-06",
+          "scope": "首次设置、今日热点直接播放、播放器进度00:12/09:18及暂停控件；检查后暂停。",
+          "artifact": "app-preparation-20261106/ximalaya-play/layout.json",
+          "validation_artifact": "app-preparation-20261106/ximalaya-player/layout.json",
+          "note": "公开推荐内容按当前可见列表选择，不固定本次标题。"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "browse_programs",
+          "title": "节目和单集浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "requirements": "应用首次设置已完成，存在可直接浏览和播放的免费或已授权内容；可使用当前已登录或可用访客状态。",
+          "source_ids": [],
+          "benchmark_relation": "本项目的音频收听与节目浏览场景设计；不依赖预置键盘输入。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 30,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "input_policy": "点选当前可见推荐、分类或最近记录；不自动输入账号、密码、验证码或关键词。",
+          "task": "打开喜马拉雅，在当前可见的推荐或分类列表中滑动两次，查看两个节目或单集简介，记录标题和时长后返回列表。此项只浏览选节目，不主动开始持续播放。",
+          "entry_checkpoint": "节目或单集列表可见",
+          "exit_checkpoint": "查看简介后回到列表",
+          "success_criteria": [
+            "已记录可见节目或单集信息，当前回到列表。"
+          ],
+          "note": "浏览标题、简介和选择节目依赖前台画面。",
+          "rationale": "需要阅读并比较当前可见内容。"
+        },
+        {
+          "id": "listen",
+          "title": "持续听音频",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "requirements": "应用首次设置已完成，存在可直接浏览和播放的免费或已授权内容；可使用当前已登录或可用访客状态。",
+          "source_ids": [],
+          "benchmark_relation": "本项目的音频收听与节目浏览场景设计；不依赖预置键盘输入。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 30,
+          "hold_criteria": [
+            "当前仍是所选单集，进度相对最近确认记录推进；发生暂停、换集、试听结束或错误时记录实际变化。"
+          ],
+          "exit_task": "重新查看当前单集标题和播放控件，暂停并确认，再返回节目列表；已自然结束时记录结束，不重播。",
+          "exit_criteria": [
+            "当前单集已暂停或自然结束。"
+          ],
+          "support_status": "provisional",
+          "input_policy": "点选当前可见推荐、分类或最近记录；不自动输入账号、密码、验证码或关键词。",
+          "task": "打开喜马拉雅，从可见推荐、分类或最近收听选择一个免费或已授权的音频单集。选择剩余时长足以覆盖本项保持阶段并留出检查余量的内容，记录标题与开始进度，确认播放后调用finish_task，由调度器管理保持阶段。",
+          "entry_checkpoint": "单集已开始播放，标题与进度可见",
+          "exit_checkpoint": "单集已暂停或自然结束",
+          "success_criteria": [
+            "当前音频单集标题与播放器可见，进度已开始推进。"
+          ],
+          "note": "低视觉依赖设计适用于持续收听阶段；选择内容和操作播放器仍需看屏幕。",
+          "rationale": "口述音频的信息主要通过听觉获得。",
+          "verification_scope": "11月6日机械臂60秒配置保持、同集进度检查、暂停与返回节目列表，进入/保持/退出均独立验收通过。"
+        }
+      ]
+    },
+    {
+      "id": "xiaoyuzhou",
+      "name": "小宇宙",
+      "aliases": [
+        "小宇宙",
+        "播客",
+        "xiaoyuzhou"
+      ],
+      "bundle": "app.podcast.cosmos.hongmeng",
+      "availability": "installed",
+      "verified_scope": "官方应用市场安装及HDC包名确认，首次启动需要登录；尚未验证播放器和机械臂流程。",
+      "installation_status": "installed_snapshot",
+      "installation_checked_at": "2026-11-06",
+      "preparation_status": "login_required",
+      "preparation_note": "2026-11-06首启后停在必需登录页；需用户手动完成登录，相关清单候选暂时禁用。",
+      "skill_scope": "初步可见界面操作指南；按当前页面完成节目选择、收听和暂停，不固定坐标。",
+      "verification_evidence": [
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-06",
+          "scope": "从手机官方应用市场安装，并在HDC包名列表确认；播放与机械臂流程另行验证。",
+          "artifact": "app-preparation-20261106/packages-after-first.txt",
+          "actions_artifact": "app-preparation-20261106/setup-actions.jsonl"
+        },
+        {
+          "type": "hdc_setup_inspection",
+          "date": "2026-11-06",
+          "scope": "首次启动后需要登录，播放准备待用户完成账号登录。",
+          "artifact": "app-preparation-20261106/setup-actions.jsonl"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "browse_programs",
+          "title": "节目和单集浏览",
+          "visual_dependence": "high",
+          "label_basis": "task_design_inference",
+          "requirements": "应用首次设置已完成，存在可直接浏览和播放的免费或已授权内容；可使用当前已登录或可用访客状态。",
+          "source_ids": [],
+          "benchmark_relation": "本项目的音频收听与节目浏览场景设计；不依赖预置键盘输入。",
+          "typing_required": false,
+          "hold_seconds": 0,
+          "check_interval_seconds": 30,
+          "hold_criteria": [],
+          "exit_task": "",
+          "exit_criteria": [],
+          "support_status": "provisional",
+          "input_policy": "点选当前可见推荐、分类或最近记录；不自动输入账号、密码、验证码或关键词。",
+          "task": "打开小宇宙，在当前可见的推荐或分类列表中滑动两次，查看两个节目或单集简介，记录标题和时长后返回列表。此项只浏览选节目，不主动开始持续播放。",
+          "entry_checkpoint": "节目或单集列表可见",
+          "exit_checkpoint": "查看简介后回到列表",
+          "success_criteria": [
+            "已记录可见节目或单集信息，当前回到列表。"
+          ],
+          "note": "浏览标题、简介和选择节目依赖前台画面。",
+          "rationale": "需要阅读并比较当前可见内容。"
+        },
+        {
+          "id": "listen",
+          "title": "持续听音频",
+          "visual_dependence": "low",
+          "label_basis": "task_design_inference",
+          "requirements": "应用首次设置已完成，存在可直接浏览和播放的免费或已授权内容；可使用当前已登录或可用访客状态。",
+          "source_ids": [],
+          "benchmark_relation": "本项目的音频收听与节目浏览场景设计；不依赖预置键盘输入。",
+          "typing_required": false,
+          "hold_seconds": 60,
+          "check_interval_seconds": 30,
+          "hold_criteria": [
+            "当前仍是所选单集，进度相对最近确认记录推进；发生暂停、换集、试听结束或错误时记录实际变化。"
+          ],
+          "exit_task": "重新查看当前单集标题和播放控件，暂停并确认，再返回节目列表；已自然结束时记录结束，不重播。",
+          "exit_criteria": [
+            "当前单集已暂停或自然结束。"
+          ],
+          "support_status": "provisional",
+          "input_policy": "点选当前可见推荐、分类或最近记录；不自动输入账号、密码、验证码或关键词。",
+          "task": "打开小宇宙，从可见推荐、分类或最近收听选择一个免费或已授权的音频单集。选择剩余时长足以覆盖本项保持阶段并留出检查余量的内容，记录标题与开始进度，确认播放后调用finish_task，由调度器管理保持阶段。",
+          "entry_checkpoint": "单集已开始播放，标题与进度可见",
+          "exit_checkpoint": "单集已暂停或自然结束",
+          "success_criteria": [
+            "当前音频单集标题与播放器可见，进度已开始推进。"
+          ],
+          "note": "低视觉依赖设计适用于持续收听阶段；选择内容和操作播放器仍需看屏幕。",
+          "rationale": "口述音频的信息主要通过听觉获得。"
+        }
+      ]
+    }
+  ],
+  "skill_framework_version": "0.1.0",
+  "default_input_policy": "优先点选推荐、分类、热榜、历史与已准备素材；默认不安排键盘输入。缺少可点入口时报告受阻，不偷偷换成另一任务。",
+  "evidence_policy": "安装证据、HDC准备阶段勘察、机械臂流程验证分开记录。ready表示skill可加载；provisional表示尚未完整验证。预期标签不作为观察证据。"
+}

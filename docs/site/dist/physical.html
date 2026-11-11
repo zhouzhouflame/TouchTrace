@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="**让点击和滑动经过真实触摸感知，将手机对物理动作的响应纳入 Benchmark。**">
+<title>为什么使用机械触控？ | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html" aria-current="page">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>从这里开始</div>
+<div class="page-title"><p class="eyebrow">从这里开始</p><h1>为什么使用机械触控？</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">让输入由真实接触产生</a><a href="#section-2" class="h2">覆盖从物理动作到画面反馈的完整过程</a><a href="#section-3" class="h2">在真实交互条件下重复使用活动</a></nav></details>
+<article class="prose"><p><strong>让点击和滑动经过真实触摸感知，将手机对物理动作的响应纳入 Benchmark。</strong></p>
+<p>TouchTrace 使用摄像头观察屏幕，通过机械臂操纵触控笔，将自然语言任务转化为真实手机上的接触、移动与抬笔动作。</p>
+<h2 id="section-1">让输入由真实接触产生</h2>
+<p>人手操作手机时，系统收到的触摸坐标、按下时刻、移动轨迹和离开时刻，来自手机对实际接触过程的感知与测量。手指的物理动作经过触屏采样、位置估计和输入处理，形成应用接收到的触摸事件。</p>
+<p>常见的 ADB <code>input</code> 点击与滑动直接由程序构造坐标和事件序列。机械触控则让这些事件通过手机自身的触摸硬件产生：触控笔实际落在哪里、屏幕何时识别到接触、移动时上报怎样的轨迹、抬笔后何时结束触摸，都进入实验过程。</p>
+<p>这一差别使 Benchmark 能够保留真实操作中的触控精度、采样特性、位置波动和接触识别延迟，让设备自身的触控表现参与任务执行。<a href="https://source.android.com/docs/core/interaction/input">Android 输入链路</a> · <a href="https://github.com/aosp-mirror/platform_frameworks_base/blob/master/services/core/java/com/android/server/input/InputShellCommand.java">输入命令实现</a></p>
+<h2 id="section-2">覆盖从物理动作到画面反馈的完整过程</h2>
+<p>一次点击包含触控笔接触屏幕、手机识别输入、应用处理事件以及画面更新；一次滑动包含连续接触、轨迹采样、手势识别以及抬笔后的界面运动。</p>
+<p>TouchTrace 通过实际操作与摄像头观察，将这些阶段连接起来。Agent 根据最终画面确认按钮是否响应、页面是否切换、列表是否移动，再继续任务。设备对物理输入的响应自然成为使用实验的一部分。</p>
+<p>触控测试设备也采用机械手来比较实际动作与设备上报结果，测量位置精度、轨迹线性度、抖动、上报率和触控延迟。这种方法为研究真实接触下的设备表现提供了可重复的物理输入。<a href="https://www.optofidelity.com/touch">OptoFidelity 触控测试系统</a></p>
+<h2 id="section-3">在真实交互条件下重复使用活动</h2>
+<p>机械臂可以重复执行设定的接触位置与运动过程，Agent 则根据当前界面选择具体动作。研究者既能组织连续的浏览、选择、播放和应用切换，也能在不同轮次中比较任务完成情况与设备响应。</p>
+<p>TouchTrace 将“任务目标—视觉观察—物理动作—应用反馈”组织为闭环，为模拟真人使用手机的 Benchmark 提供可重复的执行基础。</p>
+</article>
+<div class="article-meta"><a href="sources/physical.md" download="physical.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="index.html"><span>上一页 ←</span><strong>TouchTrace 是什么？</strong></a><a class="next" href="workflow.html"><span>下一页 →</span><strong>工作流程</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">让输入由真实接触产生</a><a href="#section-2" class="h2">覆盖从物理动作到画面反馈的完整过程</a><a href="#section-3" class="h2">在真实交互条件下重复使用活动</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 为什么使用机械触控？\n\n**让点击和滑动经过真实触摸感知，将手机对物理动作的响应纳入 Benchmark。**\n\nTouchTrace 使用摄像头观察屏幕，通过机械臂操纵触控笔，将自然语言任务转化为真实手机上的接触、移动与抬笔动作。\n\n## 让输入由真实接触产生\n\n人手操作手机时，系统收到的触摸坐标、按下时刻、移动轨迹和离开时刻，来自手机对实际接触过程的感知与测量。手指的物理动作经过触屏采样、位置估计和输入处理，形成应用接收到的触摸事件。\n\n常见的 ADB `input` 点击与滑动直接由程序构造坐标和事件序列。机械触控则让这些事件通过手机自身的触摸硬件产生：触控笔实际落在哪里、屏幕何时识别到接触、移动时上报怎样的轨迹、抬笔后何时结束触摸，都进入实验过程。\n\n这一差别使 Benchmark 能够保留真实操作中的触控精度、采样特性、位置波动和接触识别延迟，让设备自身的触控表现参与任务执行。[Android 输入链路](https://source.android.com/docs/core/interaction/input) · [输入命令实现](https://github.com/aosp-mirror/platform_frameworks_base/blob/master/services/core/java/com/android/server/input/InputShellCommand.java)\n\n## 覆盖从物理动作到画面反馈的完整过程\n\n一次点击包含触控笔接触屏幕、手机识别输入、应用处理事件以及画面更新；一次滑动包含连续接触、轨迹采样、手势识别以及抬笔后的界面运动。\n\nTouchTrace 通过实际操作与摄像头观察，将这些阶段连接起来。Agent 根据最终画面确认按钮是否响应、页面是否切换、列表是否移动，再继续任务。设备对物理输入的响应自然成为使用实验的一部分。\n\n触控测试设备也采用机械手来比较实际动作与设备上报结果，测量位置精度、轨迹线性度、抖动、上报率和触控延迟。这种方法为研究真实接触下的设备表现提供了可重复的物理输入。[OptoFidelity 触控测试系统](https://www.optofidelity.com/touch)\n\n## 在真实交互条件下重复使用活动\n\n机械臂可以重复执行设定的接触位置与运动过程，Agent 则根据当前界面选择具体动作。研究者既能组织连续的浏览、选择、播放和应用切换，也能在不同轮次中比较任务完成情况与设备响应。\n\nTouchTrace 将“任务目标—视觉观察—物理动作—应用反馈”组织为闭环，为模拟真人使用手机的 Benchmark 提供可重复的执行基础。\n"</script>
+</body></html>

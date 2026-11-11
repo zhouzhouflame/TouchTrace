@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TouchTrace 的命令行入口是 `touchtrace`。在项目目录中使用 `uv run --no-dev touchtrace` 运行，各项依赖由 uv 管理。">
+<title>安装软件 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html" aria-current="page">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>配置</div>
+<div class="page-title"><p class="eyebrow">配置</p><h1>安装软件</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">1. 安装 uv</a><a href="#section-2" class="h2">2. 安装项目依赖</a><a href="#section-3" class="h2">3. 下载视觉模型</a><a href="#section-4" class="h2">4. 检查环境</a><a href="#section-5" class="h2">更新项目</a></nav></details>
+<article class="prose"><p>TouchTrace 的命令行入口是 <code>touchtrace</code>。在项目目录中使用 <code>uv run --no-dev touchtrace</code> 运行，各项依赖由 uv 管理。</p>
+<h2 id="section-1">1. 安装 uv</h2>
+<p>在 Windows PowerShell 中执行：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>irm https://astral.sh/uv/install.ps1 | iex
+</code></pre></div><p>安装后打开新的 PowerShell 窗口，检查版本：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv --version
+</code></pre></div><p>也可以从 <a href="https://github.com/astral-sh/uv/releases">uv 官方发布页</a> 下载 Windows 压缩包，解压后将 <code>uv.exe</code> 所在目录加入 PATH。</p>
+<h2 id="section-2">2. 安装项目依赖</h2>
+<p>解压 TouchTrace，进入包含 <code>pyproject.toml</code> 的项目目录。例如：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>cd C:\Projects\TouchTrace
+uv sync --no-dev
+</code></pre></div><p><code>uv sync</code> 按照 <code>uv.lock</code> 安装项目依赖，并创建 <code>.venv</code> 虚拟环境。<code>--no-dev</code> 安装运行项目所需的依赖。</p>
+<h2 id="section-3">3. 下载视觉模型</h2>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace setup local-vision-model
+</code></pre></div><p>本地视觉模型用于屏幕控件识别，文件保存在用户目录的 <code>.touchtrace/models/</code> 中。</p>
+<h2 id="section-4">4. 检查环境</h2>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace --version
+uv run --no-dev touchtrace doctor
+</code></pre></div><p>健康检查显示软件版本、配置位置、视觉模型和硬件连接信息。接下来 <a href="models.html">配置大模型</a>，并启动 <a href="calibration.html">硬件校准</a>。</p>
+<h2 id="section-5">更新项目</h2>
+<p>停止正在运行的 TouchTrace 服务，更新项目文件后，在项目目录执行：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv sync --no-dev
+</code></pre></div><p>然后重新启动硬件服务和任务清单。用户配置与校准数据保存在 <code>~/.touchtrace/</code>。</p>
+</article>
+<div class="article-meta"><a href="sources/install.md" download="install.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="hardware.html"><span>上一页 ←</span><strong>准备硬件</strong></a><a class="next" href="firmware.html"><span>下一页 →</span><strong>固件与硬件测试</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">1. 安装 uv</a><a href="#section-2" class="h2">2. 安装项目依赖</a><a href="#section-3" class="h2">3. 下载视觉模型</a><a href="#section-4" class="h2">4. 检查环境</a><a href="#section-5" class="h2">更新项目</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 安装软件\n\nTouchTrace 的命令行入口是 `touchtrace`。在项目目录中使用 `uv run --no-dev touchtrace` 运行，各项依赖由 uv 管理。\n\n## 1. 安装 uv\n\n在 Windows PowerShell 中执行：\n\n```powershell\nirm https://astral.sh/uv/install.ps1 | iex\n```\n\n安装后打开新的 PowerShell 窗口，检查版本：\n\n```powershell\nuv --version\n```\n\n也可以从 [uv 官方发布页](https://github.com/astral-sh/uv/releases) 下载 Windows 压缩包，解压后将 `uv.exe` 所在目录加入 PATH。\n\n## 2. 安装项目依赖\n\n解压 TouchTrace，进入包含 `pyproject.toml` 的项目目录。例如：\n\n```powershell\ncd C:\\Projects\\TouchTrace\nuv sync --no-dev\n```\n\n`uv sync` 按照 `uv.lock` 安装项目依赖，并创建 `.venv` 虚拟环境。`--no-dev` 安装运行项目所需的依赖。\n\n## 3. 下载视觉模型\n\n```powershell\nuv run --no-dev touchtrace setup local-vision-model\n```\n\n本地视觉模型用于屏幕控件识别，文件保存在用户目录的 `.touchtrace/models/` 中。\n\n## 4. 检查环境\n\n```powershell\nuv run --no-dev touchtrace --version\nuv run --no-dev touchtrace doctor\n```\n\n健康检查显示软件版本、配置位置、视觉模型和硬件连接信息。接下来 [配置大模型](models.md)，并启动 [硬件校准](calibration.md)。\n\n## 更新项目\n\n停止正在运行的 TouchTrace 服务，更新项目文件后，在项目目录执行：\n\n```powershell\nuv sync --no-dev\n```\n\n然后重新启动硬件服务和任务清单。用户配置与校准数据保存在 `~/.touchtrace/`。\n"</script>
+</body></html>

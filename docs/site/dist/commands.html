@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="以下命令在 TouchTrace 项目目录执行。">
+<title>常用命令 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html" aria-current="page">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>工作原理</div>
+<div class="page-title"><p class="eyebrow">工作原理</p><h1>常用命令</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">安装与模型</a><a href="#section-2" class="h2">硬件与校准</a><a href="#section-3" class="h2">任务执行</a><a href="#section-4" class="h2">MCP 接入</a><a href="#section-5" class="h2">本地文档</a></nav></details>
+<article class="prose"><p>以下命令在 TouchTrace 项目目录执行。</p>
+<h2 id="section-1">安装与模型</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv sync --no-dev</code></td>
+<td>安装运行依赖</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace doctor</code></td>
+<td>查看环境与设备状态</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace setup local-vision-model</code></td>
+<td>下载本地视觉模型</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace models key openai</code></td>
+<td>配置 OpenAI API Key</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace models</code></td>
+<td>查看模型</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace models use &quot;提供商/模型ID&quot;</code></td>
+<td>选择模型</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-2">硬件与校准</h2>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv run --no-dev touchtrace flash</code></td>
+<td>烧录控制板固件</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace testdrive</code></td>
+<td>测试电机与触控笔</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace huawei</code></td>
+<td>启动鸿蒙硬件校准</td>
+</tr>
+<tr>
+<td><code>uv run --no-dev touchtrace huawei-camera</code></td>
+<td>打开相机调整入口</td>
+</tr>
+</tbody>
+</table></div><h2 id="section-3">任务执行</h2>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev touchtrace huawei-task &quot;你的完整任务&quot;
+uv run --no-dev touchtrace huawei-task --max-steps 40 &quot;你的完整任务&quot;
+uv run --no-dev touchtrace huawei-task --observe-only &quot;描述当前界面&quot;
+uv run --no-dev touchtrace huawei-agent
+</code></pre></div><h2 id="section-4">MCP 接入</h2>
+<p>鸿蒙硬件服务提供 MCP 接口，默认地址为 <code>http://127.0.0.1:8048/mcp</code>。外部 Agent 可以读取工具列表并调用相同的观察、触控和导航工具。</p>
+<p>Python 连接示例见 <a href="mcp.html">接入自己的 Agent</a>。</p>
+<h2 id="section-5">本地文档</h2>
+<p>双击项目根目录的 <code>Open-Docs.cmd</code> 打开文档站。修改中文 Markdown 后执行：</p>
+<div class="code-block"><div class="code-top"><span>powershell</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code>uv run --no-dev python scripts/build_docs.py
+</code></pre></div><p>生成的静态网页保存在 <code>docs/site/dist/</code>。</p>
+</article>
+<div class="article-meta"><a href="sources/commands.md" download="commands.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="architecture.html"><span>上一页 ←</span><strong>系统架构</strong></a><span></span></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">安装与模型</a><a href="#section-2" class="h2">硬件与校准</a><a href="#section-3" class="h2">任务执行</a><a href="#section-4" class="h2">MCP 接入</a><a href="#section-5" class="h2">本地文档</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 常用命令\n\n以下命令在 TouchTrace 项目目录执行。\n\n## 安装与模型\n\n| 命令 | 用途 |\n| --- | --- |\n| `uv sync --no-dev` | 安装运行依赖 |\n| `uv run --no-dev touchtrace doctor` | 查看环境与设备状态 |\n| `uv run --no-dev touchtrace setup local-vision-model` | 下载本地视觉模型 |\n| `uv run --no-dev touchtrace models key openai` | 配置 OpenAI API Key |\n| `uv run --no-dev touchtrace models` | 查看模型 |\n| `uv run --no-dev touchtrace models use \"提供商/模型ID\"` | 选择模型 |\n\n## 硬件与校准\n\n| 命令 | 用途 |\n| --- | --- |\n| `uv run --no-dev touchtrace flash` | 烧录控制板固件 |\n| `uv run --no-dev touchtrace testdrive` | 测试电机与触控笔 |\n| `uv run --no-dev touchtrace huawei` | 启动鸿蒙硬件校准 |\n| `uv run --no-dev touchtrace huawei-camera` | 打开相机调整入口 |\n\n## 任务执行\n\n```powershell\nuv run --no-dev touchtrace huawei-task \"你的完整任务\"\nuv run --no-dev touchtrace huawei-task --max-steps 40 \"你的完整任务\"\nuv run --no-dev touchtrace huawei-task --observe-only \"描述当前界面\"\nuv run --no-dev touchtrace huawei-agent\n```\n\n## MCP 接入\n\n鸿蒙硬件服务提供 MCP 接口，默认地址为 `http://127.0.0.1:8048/mcp`。外部 Agent 可以读取工具列表并调用相同的观察、触控和导航工具。\n\nPython 连接示例见 [接入自己的 Agent](mcp.md)。\n\n## 本地文档\n\n双击项目根目录的 `Open-Docs.cmd` 打开文档站。修改中文 Markdown 后执行：\n\n```powershell\nuv run --no-dev python scripts/build_docs.py\n```\n\n生成的静态网页保存在 `docs/site/dist/`。\n"</script>
+</body></html>

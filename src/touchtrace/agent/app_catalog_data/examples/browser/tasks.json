@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "app_id": "browser",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "public-article-scroll-return",
+      "title": "公开推荐文章阅读并返回",
+      "scenario_id": "recommended_article",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：首页公开推荐→文章正文→一次上滑→返回，独立验收通过。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认华为浏览器，从首页当前可见的公开推荐选择一篇文章，记录标题和来源，查看正文并上滑一次，保存不同正文内容，再返回首页或来源推荐列表并确认。不输入网址、不打开下载或外部 App，不分享文章。",
+        "success_criteria": [
+          "首页推荐来源和文章标题可辨认。",
+          "正文与一次上滑后的内容有画面。",
+          "当前返回首页或来源推荐列表。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

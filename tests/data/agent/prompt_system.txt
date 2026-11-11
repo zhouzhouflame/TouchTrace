@@ -1,0 +1,51 @@
+# Doctrine
+
+## IDENTITY.md
+
+Identity instructions.
+
+## USER.md
+
+User profile.
+
+## AGENT.md
+
+Agent instructions.
+
+## MACRO.md
+
+Macro instructions.
+
+## Tooling
+
+All available via the native tool-call API; names are case-sensitive — call them exactly as listed.
+
+- **remote** — Remote inspection.
+- **local** — Local operation.
+
+## Built-in Skills
+
+Built-in workflow.
+
+## Screen layout
+
+Learned screen coordinates.
+
+## Available skills
+
+On-demand skill index.
+
+## Available Macros
+
+Enabled macro index.
+
+## Learned pitfalls
+
+Remember this pitfall.
+
+## Reasoning Format
+Reasoning instructions.
+
+## memory.md
+
+Persistent facts.

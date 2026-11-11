@@ -1,0 +1,50 @@
+{
+  "title": "少打字应用与阶段联测",
+  "goal": "只浏览公开内容，不打字、不登录、不点赞评论、不关注收藏、不购买。可关闭登录邀请后继续访客功能，真正认证门槛则报告受阻。关键页面调用 update_progress 保存证据。",
+  "stop_on_failure": true,
+  "observe_only": false,
+  "long_swipes": true,
+  "shuffle": false,
+  "seed": 20261104,
+  "collector_session": "",
+  "items": [
+    {
+      "id": "bilibili-stage-test",
+      "title": "B站热门视频与持续阶段",
+      "task": "从桌面打开B站，通过顶部热门页选择一个卡片可见时长至少10分钟、可直接播放的视频；可滑动热门列表寻找，不选已经看过的短视频。保存热门来源和视频时长画面，再观察正片画面或播放进度推进。停留播放页；保持与退出由后续阶段调度，不要自行退出。",
+      "app_id": "bilibili",
+      "scenario_id": "popular_watch",
+      "max_steps": 20,
+      "success_criteria": [
+        "已有B站热门列表选择视频的来源画面。",
+        "已有所选视频卡片或播放器显示至少10分钟总时长的画面证据。",
+        "最终在所选视频播放页，前后正片画面或播放时间推进。"
+      ],
+      "hold_seconds": 20,
+      "check_interval_seconds": 10,
+      "hold_criteria": [
+        "仍在B站所选视频播放页，短暂间隔的两次观察中正片画面或播放时间推进，而不只是弹幕变化。"
+      ],
+      "exit_task": "先暂停本段视频并保存暂停状态的画面，再返回手机桌面；不要把返回桌面当作已经暂停，不清理应用。",
+      "exit_criteria": ["有播放器暂停状态的画面证据。", "最终显示手机桌面。"]
+    },
+    {
+      "id": "taobao-detail-test",
+      "title": "淘宝商品列表与详情",
+      "task": "打开淘宝，在首页商品列表上滑两次，打开一件商品，保存商品详情画面证据，然后返回商品列表。",
+      "app_id": "taobao",
+      "scenario_id": "browse_products",
+      "max_steps": 20,
+      "success_criteria": ["已看到淘宝商品详情，有对应画面。", "最终可见商品列表。"]
+    },
+    {
+      "id": "xiaohongshu-post-test",
+      "title": "小红书帖子阅读",
+      "task": "打开小红书，点开一个推荐帖子，滑动一次查看正文或评论，保存帖子详情证据，然后返回推荐列表。",
+      "app_id": "xiaohongshu",
+      "scenario_id": "post_read",
+      "max_steps": 20,
+      "success_criteria": ["已有小红书帖子详情或正文/评论的画面。", "最终可见小红书推荐列表。"]
+    }
+  ]
+}

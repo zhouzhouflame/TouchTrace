@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="本文以 HarmonyOS 手机为例。手机固定在底座上，通过浏览器连接校准页面；任务执行由摄像头和机械触控完成。">
+<title>准备手机 | TouchTrace 文档</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('touchtrace-docs-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script><script src="assets/docs.js" defer></script></head>
+<body><a class="skip-link" href="#main">跳转到内容</a>
+<header class="header"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M10 10h12M16 10v13M10 21l4 3" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2" fill="#99f6e4"/></svg><span>TouchTrace <small>文档</small></span></a>
+<button class="search-trigger" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<div class="header-actions"><span class="language">简体中文</span><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色模式" title="切换主题">◐</button><button id="menu-toggle" class="icon-button" type="button" aria-label="打开章节导航" aria-controls="sidebar" aria-expanded="false">☰</button></div></header>
+<div class="nav-shade" id="nav-shade"></div>
+<aside class="sidebar" id="sidebar" aria-label="章节导航"><nav><section class="nav-group"><h2>从这里开始</h2><a href="index.html">TouchTrace 是什么？</a><a href="physical.html">为什么使用机械触控？</a><a href="workflow.html">工作流程</a></section><section class="nav-group"><h2>搭建硬件</h2><a href="hardware.html">准备硬件</a></section><section class="nav-group"><h2>配置</h2><a href="install.html">安装软件</a><a href="firmware.html">固件与硬件测试</a><a href="phone.html" aria-current="page">准备手机</a><a href="models.html">配置大模型</a><a href="calibration.html">硬件校准</a><a href="camera.html">调整摄像头</a></section><section class="nav-group"><h2>运行</h2><a href="first-task.html">第一个任务</a><a href="daily-use.html">日常启动与重启</a><a href="checklists.html">网页任务清单</a><a href="checklist-format.html">清单格式与阶段</a><a href="scenarios.html">组织使用场景</a></section><section class="nav-group"><h2>定制与工具</h2><a href="tools.html">触控工具</a><a href="inertial-swipe.html">惯性滑动</a><a href="skills.html">编写 App Skill</a><a href="skill-example.html">App Skill 示例</a><a href="memory.html">任务记忆</a><a href="mcp.html">接入自己的 Agent</a></section><section class="nav-group"><h2>工作原理</h2><a href="architecture.html">系统架构</a><a href="commands.html">常用命令</a></section></nav><div class="sidebar-foot"><span class="status-dot"></span> TouchTrace <span>0.1.0</span></div></aside>
+<div class="page"><main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html">文档</a><span>/</span>配置</div>
+<div class="page-title"><p class="eyebrow">配置</p><h1>准备手机</h1><button type="button" id="copy-page" class="copy-page">复制页面</button></div>
+<details class="mobile-toc"><summary>本页内容</summary><nav><a href="#section-1" class="h2">手机与网络</a><a href="#section-2" class="h2">导航方式</a><a href="#section-3" class="h2">应用准备</a><a href="#section-4" class="h2">熄屏唤醒</a></nav></details>
+<article class="prose"><p>本文以 HarmonyOS 手机为例。手机固定在底座上，通过浏览器连接校准页面；任务执行由摄像头和机械触控完成。</p>
+<h2 id="section-1">手机与网络</h2>
+<p>将手机和电脑连接到同一个局域网。运行硬件校准服务后，电脑网页会给出手机端地址，在手机浏览器打开该地址。</p>
+<p>手机页面用于显示校准图案、接收屏幕操作和上传校准截图。电脑侧页面负责连接设备、测量映射和确认结果。</p>
+<h2 id="section-2">导航方式</h2>
+<p>使用三键导航时，在手机系统设置中开启三键导航，并在向导填写各个按键中心位置。坐标按整块屏幕的宽、高比例表示。</p>
+<div class="table-scroll" tabindex="0"><table><thead>
+<tr>
+<th>参数</th>
+<th>初始值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三键中心 Y</td>
+<td>0.97</td>
+</tr>
+<tr>
+<td>返回 Back X</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>桌面 Home X</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>最近任务 Recent X</td>
+<td>0.3</td>
+</tr>
+</tbody>
+</table></div><p>根据手机实际按键位置调整，随后分别执行导航测试。<code>Y=0.97</code> 表示距离屏幕顶部约 97% 的位置。</p>
+<h2 id="section-3">应用准备</h2>
+<p>安装实验需要的应用，完成登录、首次启动引导和常用权限设置。将常用应用放在便于查找的桌面位置，然后手动打开本轮实验的起始页面。</p>
+<h2 id="section-4">熄屏唤醒</h2>
+<p>在手机设置中启用双击亮屏。任务运行器提供 <code>wake_screen</code>，连续执行双击屏幕和向上滑动，适用于当前设备的亮屏进入流程。</p>
+</article>
+<div class="article-meta"><a href="sources/phone.md" download="phone.md">下载本页 Markdown <span aria-hidden="true">↗</span></a><a href="#main">回到顶部 ↑</a></div>
+<nav class="pager" aria-label="上一篇与下一篇"><a class="previous" href="firmware.html"><span>上一页 ←</span><strong>固件与硬件测试</strong></a><a class="next" href="models.html"><span>下一页 →</span><strong>配置大模型</strong></a></nav>
+<footer>TouchTrace <span>·</span> 真实手机使用行为模拟与 Benchmark 构建</footer></main>
+<aside class="toc" aria-label="本页目录"><p>本页内容</p><nav><a href="#main" class="active">概述</a><a href="#section-1" class="h2">手机与网络</a><a href="#section-2" class="h2">导航方式</a><a href="#section-3" class="h2">应用准备</a><a href="#section-4" class="h2">熄屏唤醒</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><form method="dialog" class="search-head"><label for="search-input" id="search-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索中文文档</span></label><input id="search-input" type="search" placeholder="搜索命令、工具或使用步骤…" autocomplete="off"><button value="cancel" aria-label="关闭搜索">Esc</button></form><div id="search-results" aria-live="polite"></div><div class="search-foot">输入关键词查找文档 <span>Esc 关闭</span></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="page-markdown">"# 准备手机\n\n本文以 HarmonyOS 手机为例。手机固定在底座上，通过浏览器连接校准页面；任务执行由摄像头和机械触控完成。\n\n## 手机与网络\n\n将手机和电脑连接到同一个局域网。运行硬件校准服务后，电脑网页会给出手机端地址，在手机浏览器打开该地址。\n\n手机页面用于显示校准图案、接收屏幕操作和上传校准截图。电脑侧页面负责连接设备、测量映射和确认结果。\n\n## 导航方式\n\n使用三键导航时，在手机系统设置中开启三键导航，并在向导填写各个按键中心位置。坐标按整块屏幕的宽、高比例表示。\n\n| 参数 | 初始值 |\n| --- | --- |\n| 三键中心 Y | 0.97 |\n| 返回 Back X | 0.7 |\n| 桌面 Home X | 0.5 |\n| 最近任务 Recent X | 0.3 |\n\n根据手机实际按键位置调整，随后分别执行导航测试。`Y=0.97` 表示距离屏幕顶部约 97% 的位置。\n\n## 应用准备\n\n安装实验需要的应用，完成登录、首次启动引导和常用权限设置。将常用应用放在便于查找的桌面位置，然后手动打开本轮实验的起始页面。\n\n## 熄屏唤醒\n\n在手机设置中启用双击亮屏。任务运行器提供 `wake_screen`，连续执行双击屏幕和向上滑动，适用于当前设备的亮屏进入流程。\n"</script>
+</body></html>

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "app_id": "books",
+  "version": "0.1.5",
+  "tasks": [
+    {
+      "id": "free-book-preview",
+      "title": "书籍简介与免费正文预览",
+      "scenario_id": "free_preview",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "mechanical"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "机械臂：书籍简介→免费章节正文，独立验收通过；未覆盖三页翻阅或返回书架。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前已登录或访客状态可访问公开内容；从当前画面确认目标 App 与入口。"
+      ],
+      "item": {
+        "task": "打开并确认华为阅读，从当前可见书目选择明确可免费试读的内容，查看简介并记录书名，再点免费阅读或试读进入正文，记录章节和可辨认文字，最终停在正文页。不购买、订阅、加入书架或启用听书；遇付费正文可在当前任务范围换一部可免费试读的可见书。",
+        "success_criteria": [
+          "实际书名与简介有画面。",
+          "当前是同一书的免费章节正文，章节或正文文字可辨认。"
+        ],
+        "hold_seconds": 0,
+        "check_interval_seconds": 30,
+        "hold_criteria": [],
+        "exit_task": "",
+        "exit_criteria": [],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}

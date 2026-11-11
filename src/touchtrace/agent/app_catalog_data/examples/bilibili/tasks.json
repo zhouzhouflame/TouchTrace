@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "app_id": "bilibili",
+  "version": "0.1.6",
+  "tasks": [
+    {
+      "id": "popular-watch-pause-return",
+      "title": "热门视频观看30秒、暂停并返回",
+      "scenario_id": "popular_watch_hold",
+      "visual_dependence": "high",
+      "verification": {
+        "status": "verified",
+        "modes": [
+          "hdc"
+        ],
+        "checked_at": "2026-11-06",
+        "evidence": [
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：明确热门列表与所选视频。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：papi酱公开视频开始。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：00:25/05:24，播放控件可见。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：00:39/05:24，播放三角确认暂停。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：再次观察仍为00:39及同一画面。"
+          },
+          {
+            "path": "docs/validation-history.json",
+            "scope": "HDC：返回热门列表。"
+          }
+        ]
+      },
+      "requirements": [
+        "当前热门列表可见，有无需补登录或付费的视频。",
+        "本路径经 HDC 验证；机械臂须及时连续显示控制条并点暂停，不能沿用过期按钮坐标。"
+      ],
+      "item": {
+        "task": "打开并确认 B站，进入顶部热门列表，选择当前可直接播放的公开视频。记录热门来源、视频标题、总时长与开始进度；所选视频剩余时长须覆盖30秒保持及观察余量。确认正片画面或进度推进后调用 finish_task，后续由调度器保持。此项按观看前台视频设计，不以点击少判定低交互。\n操作检查点：进入热门列表前保存带名称的应用入口或应用身份画面；选择视频时保存热门来源、作者和标题的检查点引用。暂停时先显示控制条，再按新画面定位暂停按钮；控制条已确认且布局稳定时可连续提交显控和暂停动作。点击后检查播放三角与前后进度；若未暂停，重新显示并定位控件后再试，将实际结果写入本项状态。",
+        "success_criteria": [
+          "已确认 B站热门来源和所选视频标题。",
+          "正片已经播放且剩余时长足够；不是广告、封面或加载占位。"
+        ],
+        "hold_seconds": 30,
+        "check_interval_seconds": 30,
+        "hold_criteria": [
+          "仍是同一视频，当前正片画面或进度相对较早证据推进。"
+        ],
+        "exit_task": "先根据当前画面识别播放器区域，轻点视频显示控制条，再及时点当前暂停按钮。控制条位置已确认且布局稳定时可连续执行这两个动作；不要在模型往返期间沿用已消失控件。保存播放三角和停止进度的证据，再返回热门列表并确认；若自然结束则记录结束后直接返回。",
+        "exit_criteria": [
+          "视频暂停或自然结束有画面依据。",
+          "当前已返回 B站热门列表。"
+        ],
+        "max_steps": 28,
+        "max_runtime_seconds": 360
+      }
+    }
+  ]
+}
