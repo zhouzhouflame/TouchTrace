@@ -34,6 +34,8 @@ class ChecklistItem(BaseModel):
     enabled: bool = True
     success_criteria: list[str] = Field(default_factory=list, max_length=12)
     hold_seconds: int = Field(default=0, ge=0, le=86400)
+    screen_off_after_seconds: int = Field(default=0, ge=0, le=86399)
+    wake_before_start: bool = False
     check_interval_seconds: int = Field(default=60, ge=5, le=3600)
     hold_criteria: list[str] = Field(default_factory=list, max_length=12)
     exit_task: str = Field(default="", max_length=8000)
@@ -49,6 +51,11 @@ class ChecklistItem(BaseModel):
 
     @model_validator(mode="after")
     def phase_contract(self):
+        if self.screen_off_after_seconds:
+            if self.screen_off_after_seconds >= self.hold_seconds:
+                raise ValueError("强制熄屏时间必须小于保持时长")
+            if self.hold_criteria or self.exit_task.strip():
+                raise ValueError("强制熄屏期间不能配置保持检查或退出动作")
         if self.exit_criteria and not self.exit_task.strip():
             raise ValueError("退出检查条件需要填写退出任务")
         return self
@@ -112,6 +119,11 @@ class Checklist(BaseModel):
     def valid_dependencies(self):
         previous = set()
         for item in self.items:
+            if item.enabled and (item.screen_off_after_seconds or item.wake_before_start):
+                if self.observe_only:
+                    raise ValueError("仅观察清单不能主动熄屏或唤醒")
+                if self.shuffle:
+                    raise ValueError("启用熄屏或唤醒时请关闭随机顺序")
             if any(ident not in previous for ident in item.depends_on):
                 raise ValueError("依赖项必须是清单中更早的任务，且不能依赖自身")
             previous.add(item.id)

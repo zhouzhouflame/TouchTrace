@@ -45,6 +45,7 @@ def manifest(plan, model: str, order: list[str]) -> dict:
         name: hashlib.sha256((source_root / name).read_bytes()).hexdigest()
         for name in (
             "taskboard/runner.py",
+            "taskboard/screen.py",
             "taskboard/model.py",
             "taskboard/experiment.py",
             "agent/huawei_task.py",

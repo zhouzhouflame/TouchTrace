@@ -87,3 +87,33 @@ docs/zh/data.md
 *.jsonl
 *.tsv
 *.csv
+
+# Personal scenarios, local device records and test evidence
+/测试场景*.json
+*.local.json
+/checklist.json
+/ui.json
+/logs/
+/captures/
+/screenshots/
+/calibration/
+/backups/
+/models/
+*.log
+*.jpeg
+*.webp
+*.mp4
+*.har
+*.sqlite*
+*.pcap*
+*.p12
+*.pfx
+/docs/collector-build.md
+/tests/test_harmony_*.py
+/tests/test_link_harmony_benchmark.py
+/tests/test_prepare_harmony_share.py
+
+# Editor and documentation build state
+/.idea/
+/.vscode/
+node_modules/

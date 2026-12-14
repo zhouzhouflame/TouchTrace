@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from touchtrace.agent.app_catalog import task_app_context
-from touchtrace.agent.huawei_task import read_status, run_task
+from touchtrace.agent.huawei_task import PHYSICAL_TOOLS, read_status, run_task
 from touchtrace.agent.task_control import StopRequested, TaskControl
 from touchtrace.common import paths, runtime_state
 from touchtrace.common.config import model_ref_with_source, url_host
@@ -19,6 +19,7 @@ from touchtrace.port.locks import FileLockBusy, exclusive_file_lock
 from touchtrace.taskboard.experiment import blind_export, execution_order, manifest
 from touchtrace.taskboard.library import ChecklistLibrary
 from touchtrace.taskboard.model import Checklist
+from touchtrace.taskboard.screen import ScreenDevice, ScreenError
 
 ACTIVE = {"starting", "running", "pausing", "paused", "stopping"}
 FAILED = {"blocked", "error", "limit", "stopped", "cancelled", "interrupted"}
@@ -104,6 +105,8 @@ class ChecklistRunner:
         self.timing_history: list[dict] = []
         self._run_started: float | None = None
         self._item_started: float | None = None
+        self._screen: ScreenDevice | None = None
+        self._last_motion: float | None = None
         self._deadline_worker: asyncio.Task | None = None
         self._load()
         if not self.library.path.exists() and self.plan.items:
@@ -449,6 +452,7 @@ class ChecklistRunner:
                 self._save()
                 return
             stack.enter_context(exclusive_file_lock(self.lock_path))
+            self._screen = None
             self.base_url, self.model = base, model
             if not self.run_id:
                 self.run_id = (
@@ -694,6 +698,8 @@ class ChecklistRunner:
             elif kind == "arguments_rejected":
                 self._log("correction", "参数尚未执行，正在交给模型修正。\n" + json.dumps(event.get("errors", []), ensure_ascii=False))
             elif kind == "tool_end":
+                if item.screen_off_after_seconds and event.get("tool") in PHYSICAL_TOOLS:
+                    self._last_motion = self._active_clock()
                 self._log("result", event.get("text", ""), tool=event.get("tool"), step=event.get("step"))
             elif kind == "model_wait":
                 self._log("waiting", "摄像头画面已获取，等待模型返回…", turn=event.get("turn"))
@@ -806,6 +812,35 @@ class ChecklistRunner:
                     total[key] = total.get(key, 0) + value
         return total
 
+    def _screen_log(self, text, **fields):
+        self._log("screen", text, **fields)
+
+    async def _check_sleep(self, state, elapsed):
+        assert self._screen is not None
+        if not state.get("screen_off"):
+            self._screen_log("静置结束，正在请求系统熄屏。", elapsed=elapsed)
+            before = await self._screen.suspend(self._checkpoint)
+            state["screen_off"] = {
+                "before": before,
+                "command_sent": before == "AWAKE",
+                "power": "SLEEP",
+                "elapsed": elapsed,
+                "verified_at": time.time(),
+                "checks": 1,
+            }
+            self._screen_log(
+                "已执行强制熄屏并确认 SLEEP。" if before == "AWAKE"
+                else "手机已处于 SLEEP，未重复发出熄屏指令。",
+                **state["screen_off"],
+            )
+        else:
+            power = await self._screen.power()
+            if power != "SLEEP":
+                raise ScreenError("等待期间检测到手机已亮屏，已停止清单，请查看设备。")
+            state["screen_off"]["checks"] += 1
+            self._screen_log("复核屏幕仍为 SLEEP。", power=power, elapsed=elapsed)
+        state["screen_off"]["last_checked_at"] = time.time()
+
     async def _hold(self, item, index):
         assert self.control is not None
         state = self.results[item.id]
@@ -826,6 +861,7 @@ class ChecklistRunner:
             return state["hold_elapsed_seconds"]
 
         next_check = min(item.hold_seconds, base + item.check_interval_seconds)
+        next_power_check = base if state.get("screen_off") else item.screen_off_after_seconds
         self._log(
             "phase_start",
             "保持使用状态，由调度器计时。",
@@ -835,6 +871,11 @@ class ChecklistRunner:
             while state["hold_elapsed_seconds"] < item.hold_seconds:
                 await self._checkpoint()
                 elapsed = update_timing()
+                if item.screen_off_after_seconds and elapsed >= next_power_check:
+                    await self._check_sleep(state, elapsed)
+                    next_power_check = elapsed + 30
+                    await self._checkpoint()
+                    elapsed = update_timing()
                 if elapsed >= next_check:
                     if item.hold_criteria:
                         text = (
@@ -859,12 +900,17 @@ class ChecklistRunner:
                 self._save()
                 if elapsed < item.hold_seconds:
                     await self.sleep(min(0.25, item.hold_seconds - elapsed))
+            if item.screen_off_after_seconds:
+                await self._checkpoint()
+                await self._check_sleep(state, update_timing())
+                await self._checkpoint()
             state["hold_completed"] = True
             self._log(
                 "phase_end",
                 "保持时长已到。",
                 hold_seconds=state["hold_elapsed_seconds"],
-                verification="checked_at_intervals"
+                verification="sleep_checked_at_intervals" if item.screen_off_after_seconds
+                else "checked_at_intervals"
                 if item.hold_criteria
                 else "timed_only_unverified",
             )
@@ -983,10 +1029,25 @@ class ChecklistRunner:
             f"正在执行第 {index + 1} 项：{item.title or item.task.splitlines()[0]}"
         )
         self._log("item_start", self.message)
+        self._last_motion = None
+        if item.screen_off_after_seconds or item.wake_before_start:
+            if self.plan.observe_only:
+                raise ScreenError("仅观察模式不能执行屏幕动作。")
+            await self._checkpoint()
+            if self._screen is None:
+                self._screen = await ScreenDevice.connect()
+            if item.wake_before_start and not state["enter_completed"]:
+                state["phase"] = "wake"
+                await self.status_reader(str(self.base_url), observe_only=False)
+                state["screen_wake"] = await self._screen.wake(
+                    str(self.base_url), self._checkpoint, self._screen_log
+                )
+                self._save()
         if (
             state["enter_completed"]
             and not state["hold_completed"]
             and item.hold_seconds
+            and not item.screen_off_after_seconds
         ):
             criteria = item.hold_criteria or item.success_criteria
             if criteria and not await self._phase(
@@ -1009,6 +1070,13 @@ class ChecklistRunner:
             ):
                 return
             state["enter_completed"] = True
+            if item.screen_off_after_seconds and self._last_motion is not None:
+                # Count final model/verification latency as idle time since the
+                # last gesture receipt. Never count time the operator paused.
+                state["hold_elapsed_seconds"] = min(
+                    item.screen_off_after_seconds,
+                    max(0.0, self._active_clock() - self._last_motion),
+                )
             self._save()
         if item.hold_seconds and not state["hold_completed"]:
             if not await self._hold(item, index):
@@ -1033,12 +1101,13 @@ class ChecklistRunner:
         ]
         state["verification"] = {
             "status": "unknown"
-            if item.hold_seconds and not item.hold_criteria
+            if item.hold_seconds and not (item.hold_criteria or item.screen_off_after_seconds)
             else "verified"
             if stage_verdicts and all(value == "verified" for value in stage_verdicts)
             else "claimed",
             "stages": stage_verdicts,
-            "hold": "checked_at_intervals"
+            "hold": "sleep_checked_at_intervals" if item.screen_off_after_seconds
+            else "checked_at_intervals"
             if item.hold_seconds and item.hold_criteria
             else "timed_only_unverified"
             if item.hold_seconds
